@@ -126,6 +126,12 @@ body.pr .side>.np{display:none}
 #prModal{position:fixed;inset:0;background:rgba(8,14,30,.74);z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
 .prm{background:var(--paper);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;max-width:96vw;max-height:95vh}
 #prCv{max-width:100%;max-height:calc(95vh - 90px);object-fit:contain;border:1px solid var(--line);background:#fff}
+.ph{font-size:13px;font-weight:700;color:var(--sub);margin:8px 0 4px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pv{border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:3px 3px 0;cursor:pointer;line-height:0}
+.pv svg{width:100%;height:auto;display:block}
+.pv[aria-pressed=true]{border-color:var(--blue2);background:var(--paper);box-shadow:0 0 0 2px var(--blue2) inset}
+#pCount{font-weight:700;margin-top:8px}
 </style>
 </head>
 <body>
@@ -198,12 +204,20 @@ body.pr .side>.np{display:none}
     <section class="card np" aria-label="Attività">
       <h2>Attività</h2>
       <div class="seg" role="group" aria-label="Che cosa mostrano le etichette">
-        <button id="mLab" aria-pressed="true">Etichetta i locali</button><button id="mVeri" aria-pressed="false">Nomi della scuola</button>
+        <button id="mLab" aria-pressed="true">Etichette</button><button id="mPop" aria-pressed="false">Persone</button><button id="mVeri" aria-pressed="false">Nomi veri</button>
       </div>
       <div id="mTools">
         <p class="note" style="margin:8px 0 0">Solleva i piani, tocca un locale e scrivi che cos’è nell’etichetta che compare. Le etichette restano salvate su questo computer.</p>
         <div id="mCount">Etichette scritte: 0</div>
         <div class="row"><button class="btn" id="mCopy">Copia l’elenco</button><button class="btn" id="mClear">Cancella tutto</button></div>
+      </div>
+      <div id="pTools" style="display:none">
+        <p class="note" style="margin:8px 0 0">Scegli una figura e una posa, poi tocca il pavimento di un locale o il cortile. Chi è seduto va sulla sedia libera più vicina. Tocca una persona già messa per girarla, spostarla o toglierla.</p>
+        <div id="pCat"></div>
+        <div class="seg" role="group" aria-label="Posa" style="margin-top:10px"><button id="pUp" aria-pressed="true">In piedi</button><button id="pSit" aria-pressed="false">Seduto</button></div>
+        <div class="row" id="pSel" style="display:none"><button class="btn" id="pRot">Gira</button><button class="btn" id="pDel">Togli</button><button class="btn primary" id="pOk">Fatto</button></div>
+        <div id="pCount">Persone nella scuola: 0</div>
+        <div class="row"><button class="btn" id="pClear">Togli tutte</button></div>
       </div>
     </section>
 
@@ -667,7 +681,10 @@ function shutterSet(m,t){const p=m.geometry.attributes.position,a=p.array,sh=m.u
    ==================================================================================================== */
 // Gli oggetti ripetuti dettano il tono (guida alla ricostruzione 3D, par. 2.3): sedia con seduta, schienale su due montanti
 // e quattro gambe; banchi singoli con piano, sottopiano e gambe. (dx,dz) e' il lato dello schienale.
-function chair(B,x,y,z,c,dx,dz,s){s=s||1;const m=0x8E949C,h=.44*s,w=.4*s;
+// Le sedute di ogni piano finiscono in L.seats: [x, quota del pavimento, z, verso in cui si guarda (x, z), altezza della seduta].
+// Servono alla modalita' Persone per far sedere una figura sulla sedia piu' vicina (sezione 10).
+let SEATS=null;
+function chair(B,x,y,z,c,dx,dz,s){s=s||1;const m=0x8E949C,h=.44*s,w=.4*s;if(SEATS)SEATS.push([x,y,z,-(dx||0),-(dz||0),h+.035*s]);
   for(const a of [-1,1])for(const b of [-1,1])bx(B,x+a*w*.42,y,z+b*w*.42,.03*s,h,.03*s,m);
   rbx(B,x,y+h,z,w,.035*s,w,.07*s,c);
   if(dx||dz){const x0=x+dx*w*.46,z0=z+dz*w*.46;for(const a of [-1,1])bx(B,x0+(dz?a*w*.4:0),y+h,z0+(dx?a*w*.4:0),.03*s,.42*s,.03*s,m);
@@ -702,7 +719,7 @@ function palestra(B,r){const y=r.y0+.005,w=.08,a=r.x1+1.2,b=r.x2-1.2,c=r.z1+1,d=
 function mensa(B,r){const y=r.y0,W=r.x2-r.x1,D=r.z2-r.z1,nx=Math.floor((W-2)/2.7),nz=Math.max(2,Math.floor((D-1.2)/2)),bl=[0x1F4E9A,0x2D6BC4,0x6FA3E0],k=0x26282C;
   for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=r.x1+1+(W-2)*(i+.5)/nx,z=r.z1+.6+(D-1.2)*(j+.5)/nz;
     rbx(B,x,y+.70,z,1.7,.05,.8,.07,0xFAFAFA,k);for(const a of [-.6,.6]){bx(B,x+a,y,z,.06,.7,.5,0x9AA0A8);bx(B,x+a,y+.36,z,.05,.05,1.5,0x9AA0A8)}   // piano bianco col bordo nero, gambe e bracci che reggono le sedute
-    for(let s=0;s<3;s++)for(const sg of [-1,1])rbx(B,x-.55+s*.55,y+.40,z+sg*.62,.38,.05,.36,.09,bl[(i+j+s)%3])}}
+    for(let s=0;s<3;s++)for(const sg of [-1,1]){rbx(B,x-.55+s*.55,y+.40,z+sg*.62,.38,.05,.36,.09,bl[(i+j+s)%3]);if(SEATS)SEATS.push([x-.55+s*.55,y,z+sg*.62,0,-sg,.45])}}}
 function cucina(B,r){const y=r.y0,cx=(r.x1+r.x2)/2,cz=(r.z1+r.z2)/2;
   B.box(r.x1+.05,y,r.z1+.05,r.x2-.05,y+.9,r.z1+.75,C.steel);B.box(r.x1+.05,y,r.z1+.75,r.x1+.75,y+.9,r.z2-1.2,C.steel);bx(B,cx+.3,y,cz+.5,2.4,.9,1,C.steel)}
 function bar(B,r){const y=r.y0,x=r.x2-5.4,w=0x8A5A3A;                      // bancone a L verso est, come in pianta
@@ -720,7 +737,7 @@ function veranda(B,r,L){const y=r.y0,dn=[],ds=[];
     rbx(B,x,y+.53,z,.62,.26,.62,.3,0x2F8F46);rbx(B,x,y+.76,z,.84,.34,.84,.41,0x3EA655);rbx(B,x,y+1.08,z,.6,.28,.6,.29,0x57B968)};
   for(let x=r.x1+1.6;x<r.x2-1.2;x+=3.2){if(free(x,dn,.9))table(x,r.z1+1.55,C.blue);if(free(x,ds,.9))table(x,r.z2-1.45,0xE5A93B)}
   // panche contro la parete del bar, tra una porta e l'altra
-  for(let x=r.x1+3.2;x<r.x2-2.6;x+=6.4)if(free(x,dn,1.4)){rbx(B,x,y+.42,r.z1+.3,2,.06,.44,.05,C.wood2);bx(B,x,y+.48,r.z1+.1,2,.42,.05,C.wood2);for(const e of [-.85,.85])bx(B,x+e,y,r.z1+.3,.06,.42,.4,C.dark)}
+  for(let x=r.x1+3.2;x<r.x2-2.6;x+=6.4)if(free(x,dn,1.4)){rbx(B,x,y+.42,r.z1+.3,2,.06,.44,.05,C.wood2);bx(B,x,y+.48,r.z1+.1,2,.42,.05,C.wood2);for(const e of [-.85,.85])bx(B,x+e,y,r.z1+.3,.06,.42,.4,C.dark);if(SEATS)for(const e of [-.62,0,.62])SEATS.push([x+e,y,r.z1+.32,0,1,.48])}
   for(const [x,z] of [[r.x1+.55,r.z1+.55],[r.x1+.55,r.z2-.55],[r.x2-.55,r.z1+.55],[r.x2-.55,r.z2-.55]])plant(x,z);
   for(let x=r.x1+4.8;x<r.x2-3;x+=6.4)if(free(x,ds,.6))plant(x,r.z2-.5)}
 function ufficio(B,r){const y=r.y0,W=r.x2-r.x1,D=r.z2-r.z1;if(Math.min(W,D)<2.4)return;const cx=(r.x1+r.x2)/2,cz=(r.z1+r.z2)/2;
@@ -792,7 +809,8 @@ function flight(B,x1,z1,x2,z2,dir,ya,yb,col){const n=Math.max(3,Math.round((yb-y
 const cv=$('cv'),fig=$('fig');
 let ok3d=typeof THREE!=='undefined',renderer,scene,camera,dirty=true;
 const SKEY='modellinoScuola.stile.v1',STY={on:true};try{STY.on=localStorage.getItem(SKEY)!=='realistico'}catch(e){}   // stile "Explainer 3D" (predefinito) oppure realistico
-const pr={on:false,tool:'col',cur:0,ev:null,saved:{},keep:null,geo:null};   // modalita' Stampa (sezione 9): dichiarato qui perche' domo() e click() lo leggono
+const pr={on:false,tool:'col',cur:0,ev:null,saved:{},keep:null,geo:null};
+const pp={cur:0,pose:0};let ppl=[],psel=null;   // modalita' Persone (sezione 10): figura e posa scelte, persone messe, persona selezionata   // modalita' Stampa (sezione 9): dichiarato qui perche' domo() e click() lo leggono
 const cam={T:null,r:150,th:.55,ph:.95},LAY=[],st={gap:0,focus:null,vis:[1,1,1,1],lab:true,fur:true,low:false,spin:false,sel:null,mode:'lab'};
 let HL,baseLab,mkTag,editing=null,ZM=[],LIGHTS=null,MAT=null,XREF={},finish=()=>{};
 const xm={on:false,built:false,mode:'regia',v:3.2,d:0,music:true,fx:0,cw:0};   // modalita' Natale (sezione 8)
@@ -908,7 +926,7 @@ else{
   const zc=z=>z<0?mC:ZM[z].c,zt=(z,k)=>z<0?mT[k]:(ZM[z].t[k]||(ZM[z].t[k]=mT[k].clone())),zg=z=>z<0?mG:ZM[z].g;
   const buildLayer=(f,raw)=>{const L={f,g:new THREE.Group(),off:0,tgt:0,rooms:raw.map(a=>mk(f,a)),S:{},pick:[],mFull:[],mLow:[],mGl:[],mFur:[],mSh:[],mLamp:[],mOv:[]};
     for(const r of L.rooms)L.S[r.id]=sides(r,L.rooms);
-    L.doors=mkDoors(L);L.wins=[];
+    L.doors=mkDoors(L);L.wins=[];SEATS=L.seats=[];
     const B=new Batch(),TBZ={},FUZ={},LMZ={},OVZ={},HAZ={},DS=new Batch(),lab=new THREE.Group(),zb=(m,z)=>m[z]||(m[z]=new Batch());L.mHalo=[];
     for(const r of L.rooms){const T=r.T,sd=L.S[r.id],th=f===0?.25:SL,zn=r.zn;
       if(T.solid){B.box(r.x1,r.y0,r.z1,r.x2,r.y0+r.H,r.z2,0xD5DDE3,{t:0xC3CCD4});continue}
@@ -1141,7 +1159,7 @@ else{
           if(!m.transparent&&!q.map){m.roughness=on?Math.min(q.ro,.7):q.ro;m.envMapIntensity=on?Math.max(q.env,.4):q.env}   // le superfici con trama (prati, strade, pavimenti, tetti) tengono la loro: lisce rifletterebbero il cielo e sbiadirebbero
           m.needsUpdate=true}
         const g=o.geometry,a=g&&g.attributes&&g.attributes.color;
-        if(a&&o.isMesh&&!!g.userData.sty!==on&&(on||g.userData.c0)){const s0=g.userData.c0||(g.userData.c0=a.array.slice()),d=a.array;
+        if(a&&o.isMesh&&!g.userData.noSty&&!!g.userData.sty!==on&&(on||g.userData.c0)){const s0=g.userData.c0||(g.userData.c0=a.array.slice()),d=a.array;
           if(on)for(let i=0;i<d.length;i+=3){const v=ex(s0[i],s0[i+1],s0[i+2]);d[i]=v[0];d[i+1]=v[1];d[i+2]=v[2]}else d.set(s0);
           a.needsUpdate=true;g.userData.sty=on}});
       const [tr,cr]=XREF.trees;cr.geometry=on?ball:ico;cr.material.flatShading=!on;cr.material.needsUpdate=true;sc(cr.material.color,on?0x43B052:0x4A8546);sc(tr.material.color,on?0x8C5A3A:0x5E4330);
@@ -1189,7 +1207,7 @@ function apply(){
       for(const m of L.mLow)m.visible=st.low;for(const m of L.mFur)m.visible=st.fur;
       // i nomi si leggono solo sul piano scoperto: tutto cio' che sta sopra e' sollevato di almeno 6 m o nascosto
       let exposed=!L.park;for(let j=i+1;j<4;j++)if(st.vis[j]&&(j*st.gap*GAP+(st.focus!==null&&j>st.focus?LIFT:0))-L.tgt<6)exposed=false;
-      const reg=xm.on&&xm.mode==='regia';L.lab.visible=st.lab&&exposed&&st.mode==='veri'&&!reg;L.my.visible=st.lab&&exposed&&st.mode==='lab'&&!reg}});
+      const reg=xm.on&&xm.mode==='regia';L.lab.visible=st.lab&&exposed&&st.mode==='veri'&&!reg;L.my.visible=st.lab&&exposed&&st.mode!=='veri'&&!reg}});
   baseLab.visible=st.lab&&!(xm.on&&xm.mode==='regia');
   document.querySelectorAll('.lay').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('on',st.focus===i);el.classList.toggle('off',!st.vis[i]);
     const e=el.querySelector('.ib');e.innerHTML=st.vis[i]?ICO.eye:ICO.off;e.setAttribute('aria-pressed',String(!st.vis[i]));e.setAttribute('aria-label',(st.vis[i]?'Nascondi: ':'Mostra: ')+FLOOR[i]);
@@ -1244,14 +1262,14 @@ count();
 $('mCopy').addEventListener('click',async e=>{const rows=Object.keys(mine).sort().map(k=>{const r=roomOf(k);return r?`${FLOOR[r.f]}\t${mine[k]}\t${fmt(r.x2-r.x1)} × ${fmt(r.z2-r.z1)} m`:null}).filter(Boolean);
   try{await navigator.clipboard.writeText(rows.join('\n')||'Nessuna etichetta');e.target.textContent='Copiato'}catch(err){e.target.textContent='Non disponibile'}setTimeout(()=>e.target.textContent='Copia l’elenco',1600)});
 $('mClear').onclick=()=>{const ks=Object.keys(mine);if(!ks.length||!confirm('Cancellare tutte le etichette scritte?'))return;closeEdit(false);mine={};saveMine();for(const k of ks){const r=roomOf(k);if(r)drawMine(r)}count();select(st.sel)};
-function setMode(m){closeEdit(true);st.mode=m;const lab=m==='lab';$('mLab').setAttribute('aria-pressed',String(lab));$('mVeri').setAttribute('aria-pressed',String(!lab));
-  $('mTools').style.display=lab?'':'none';$('go').style.display=lab?'none':'';$('goH').textContent=lab?'Locale scelto':'Vai a un locale';
+function setMode(m){closeEdit(true);st.mode=m;const lab=m==='lab',pop=m==='pop';for(const [id,k] of [['mLab','lab'],['mPop','pop'],['mVeri','veri']])$(id).setAttribute('aria-pressed',String(m===k));
+  $('mTools').style.display=lab?'':'none';$('pTools').style.display=pop?'':'none';$('go').style.display=m==='veri'?'':'none';$('goH').textContent=m==='veri'?'Vai a un locale':'Locale scelto';
   $('hint').textContent='Trascina per ruotare · rotellina o pizzico per lo zoom · tasto destro, Maiusc o due dita per spostare · tocca un locale per '+(lab?'scrivere la sua etichetta':'sapere che cos’è');
-  apply();select(st.sel);if(dom.open)padDet()}
+  apply();select(pop?null:st.sel);pSelect(null);if(dom.open)padDet()}   // pSelect scrive il suggerimento della modalita' Persone
 $('mLab').onclick=()=>setMode('lab');$('mVeri').onclick=()=>setMode('veri');
 
 function select(r){st.sel=r;const lab=st.mode==='lab';
-  if(!r){$('info').innerHTML='<span class="k">'+(lab?'Tocca un locale del modellino per scrivere la sua etichetta.':'Tocca un locale del modellino, oppure sceglilo dall’elenco.')+'</span>';if(ok3d){HL.visible=false;redraw()}return}
+  if(!r){$('info').innerHTML='<span class="k">'+(lab?'Tocca un locale del modellino per scrivere la sua etichetta.':st.mode==='pop'?'Scegli una figura qui sopra e tocca il pavimento di un locale.':'Tocca un locale del modellino, oppure sceglilo dall’elenco.')+'</span>';if(ok3d){HL.visible=false;redraw()}return}
   const W=r.x2-r.x1,D=r.z2-r.z1,T=r.T,t=mine[keyOf(mainOf(r))];
   if(lab&&r.k!=='y')$('info').innerHTML=`<b>${t?esc(t):'Locale senza etichetta'}</b><span class="k">${esc(FLOOR[r.f])}</span><br>${fmt(W)} × ${fmt(D)} m · circa ${fmt(W*D,0)} m²`;
   else $('info').innerHTML=`<b>${esc(r.n)}</b><span class="k">${esc(FLOOR[r.f])} · ${esc(T.t)}</span><br>`+
@@ -1266,6 +1284,7 @@ if(ok3d){const sel=$('go');
   sel.addEventListener('change',()=>{const [f,id]=sel.value.split(':');const r=LAY[+f]&&LAY[+f].rooms.find(q=>q.id===id);if(r)goTo(r)})}
 function click(e){
   if(xm.on&&xm.mode==='regia')return;
+  if(st.mode==='pop'&&!pr.on){popClick(e);return}
   const r=cv.getBoundingClientRect(),m=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),rc=new THREE.Raycaster();
   scene.updateMatrixWorld(true);rc.setFromCamera(m,camera);
   const objs=[];LAY.forEach((L,i)=>{if(st.vis[i]&&L.g.visible)L.g.traverse(o=>{if(o.isMesh&&o.visible&&o.userData.role&&o.userData.role!=='glass')objs.push(o)})});
@@ -1861,7 +1880,125 @@ if(ok3d){
   new ResizeObserver(prFrameUpd).observe(fig);
 }
 
-window.__xm=xm;xm.dbg={view,cam,pr,prMake,prSet,prLay,setStyle,STY};   // solo per le prove: da console si puo' spostare la slitta lungo il percorso (xm.d, in metri) e la vista (xm.dbg.view)
+
+/* ====================================================================================================
+   10. PERSONE: gli studenti popolano la scuola (richiesta di Andrea del 29/11/2026)
+   Andrea vuole che gli alunni mettano nella scuola studenti e insegnanti, senza che diventi un'occasione di scherno.
+   Per questo NON c'e' nulla da costruire o da scrivere:
+   - le figure si scelgono da un catalogo fisso di dodici (quattro per eta': bambini, ragazzi, adulti); non si cambiano
+     misure, colori, volto o proporzioni, e non hanno nome ne' etichetta: nessuna figura "e'" un compagno;
+   - le pose sono due, in piedi o seduto. Chi e' seduto va sulla sedia libera piu' vicina (entro 1,15 m), girato come la
+     sedia; se non c'e' una sedia si siede a terra. Niente sdraiati, niente figure sui banchi, sui tetti o sugli edifici;
+   - non si mettono persone in bagni, spogliatoi, depositi, locali tecnici, scale e vuoti;
+   - due figure non si sovrappongono (42 cm almeno) e una sedia tiene una persona sola; al massimo 200 figure.
+   Com'e' fatto: ogni combinazione figura-posa e' una sola geometria fusa e colorata per vertice (pGeo, in memoria), e ogni
+   persona e' una mesh che la riusa. Le sedie del modello sono in L.seats (le registra chair()). Le figure stanno nel gruppo
+   del loro piano, quindi salgono con lui; quelle all'aperto stanno nel gruppo del contesto. Tutto resta in localStorage,
+   chiave modellinoScuola.persone.v1, come [figura, posa, piano, x, y, z, rotazione, altezza della seduta].
+   ==================================================================================================== */
+const PPKEY='modellinoScuola.persone.v1',PPMAX=200;
+const PSK=[0xF2C9A5,0xE0A982,0xB97A56,0x8A5A3C],PHA={n:0x2B2320,c:0x5A3A26,b:0xD9B15F,r:0xA8522C,g:0xB9B9B9};
+const PGR=[{n:'Infanzia e Primaria',s:'Bambino o bambina',H:1.16,hk:.135},{n:'Secondaria',s:'Ragazzo o ragazza',H:1.52,hk:.115},{n:'Insegnanti e personale',s:'Persona adulta',H:1.72,hk:.1}];
+// g gruppo, s pelle, h colore dei capelli, k taglio, t maglia, b pantaloni
+const PMOD=[{g:0,s:0,h:'c',k:'corti',t:0xE5A93B,b:0x3A4F7A},{g:0,s:1,h:'n',k:'coda',t:0xD9623F,b:0x4A4F57},{g:0,s:2,h:'n',k:'corti',t:0x3E9B4F,b:0x3A4F7A},{g:0,s:0,h:'b',k:'caschetto',t:0x2D5FA8,b:0xB9A77E},
+  {g:1,s:1,h:'c',k:'corti',t:0x2D5FA8,b:0x3A4F7A},{g:1,s:0,h:'r',k:'coda',t:0xF2F0EA,b:0x4A4F57},{g:1,s:3,h:'n',k:'corti',t:0xE5A93B,b:0x3A4F7A},{g:1,s:2,h:'n',k:'caschetto',t:0x7A62B8,b:0x4A4F57},
+  {g:2,s:0,h:'g',k:'corti',t:0xF2F0EA,b:0x4A4F57},{g:2,s:1,h:'c',k:'chignon',t:0x3E9B4F,b:0xB9A77E},{g:2,s:2,h:'n',k:'corti',t:0x2D5FA8,b:0x4A4F57},{g:2,s:0,h:'b',k:'caschetto',t:0xD9623F,b:0x3A4F7A}];
+// icona di una figura per il catalogo (SVG, colori presi solo dalle tabelle qui sopra)
+function pIcon(M){const c=v=>'#'+v.toString(16).padStart(6,'0'),sk=c(PSK[M.s]),ha=c(PHA[M.h]);
+  return `<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M8 56c0-10 7-15 16-15s16 5 16 15z" fill="${c(M.t)}"/><rect x="21" y="32" width="6" height="9" fill="${sk}"/>`+
+    (M.k==='caschetto'?`<rect x="9.500" y="16" width="29" height="18" rx="7" fill="${ha}"/>`:M.k==='coda'?`<circle cx="38.500" cy="27" r="4.500" fill="${ha}"/>`:M.k==='chignon'?`<circle cx="24" cy="7.500" r="5" fill="${ha}"/>`:'')+
+    `<circle cx="24" cy="22" r="12" fill="${sk}"/><path d="M11.500 21a12.500 12.500 0 0 1 25 0c-3-4-8-6-12.500-6s-9.500 2-12.500 6z" fill="${ha}"/><circle cx="19.500" cy="24" r="1.400" fill="#2B2320"/><circle cx="28.500" cy="24" r="1.400" fill="#2B2320"/></svg>`}
+
+let PG=null;const PGC={};
+const T4=(x,y,z,sx,sy,sz,rx,rz)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,0,rz||0)),new THREE.Vector3(sx,sy,sz));
+// Le parti di una figura: sfere, cilindri e una calotta (i capelli), ciascuna con la sua matrice e il suo colore.
+// p: 0 in piedi, 1 seduto su una seduta alta hs, 2 seduto a terra. Origine sul pavimento, sotto il bacino; la figura guarda +Z.
+function pParts(M,p,hs){const G=PGR[M.g],H=G.H,hr=H*G.hk,sk=PSK[M.s],ha=PHA[M.h],A=[],add=(g,m,c)=>A.push([PG[g],m,c]);
+  const rb=H*.118,Lt=H*.33,rl=H*.055,ra=H*.04,La=H*.3,ax=rb*.8+ra*.6,sho=0x2E2F33;
+  const hip=p===0?H*.47:p===1?hs+.02:H*.075,sh=hip+Lt,hc=sh+hr*1.02+H*.012;                       // bacino, spalle, centro della testa
+  add('t',T4(0,hip+Lt/2,0,rb,Lt,rb*.78),M.t);add('s',T4(0,sh,0,rb*.8,H*.045,rb*.64),M.t);           // busto e spalle
+  add('c',T4(0,sh+H*.02,0,hr*.34,H*.06,hr*.34),sk);add('s',T4(0,hc,0,hr,hr*1.04,hr),sk);            // collo e testa
+  for(const e of [-1,1])add('q',T4(e*hr*.36,hc+hr*.04,hr*.92,hr*.1,hr*.12,hr*.06),0x2B2320);        // occhi
+  add('k',T4(0,hc+hr*.08,-hr*.06,hr*1.08,hr*1.08,hr*1.1,-.32),ha);                                  // capelli: calotta inclinata indietro
+  if(M.k==='caschetto')add('s',T4(0,hc-hr*.22,-hr*.26,hr*1.1,hr*.92,hr*.88),ha);
+  if(M.k==='coda'){add('q',T4(0,hc+hr*.15,-hr*1.12,hr*.4,hr*.4,hr*.36),ha);add('q',T4(0,hc-hr*.5,-hr*1.26,hr*.26,hr*.5,hr*.24),ha)}
+  if(M.k==='chignon')add('q',T4(0,hc+hr*.88,-hr*.5,hr*.42,hr*.38,hr*.42),ha);
+  for(const e of [-1,1]){const lx=e*H*.062;
+    if(p===0){add('c',T4(e*(ax+La*.06),sh-La/2,0,ra,La,ra,0,e*.12),M.t);add('q',T4(e*(ax+La*.12),sh-La-ra*.4,0,ra*1.15,ra*1.15,ra*1.15),sk);   // braccia lungo i fianchi
+      add('c',T4(lx,(hip+H*.04)/2,0,rl,hip-H*.04,rl),M.b);add('q',T4(lx,H*.03,H*.025,rl*1.15,H*.03,rl*1.9),sho)}
+    else if(p===1){const Lth=H*.24,Ls=Math.min(hip-H*.02,H*.27),ty=hip+rl*.2;                                                                  // cosce in avanti, gambe in giu' (i piedi restano sollevati se la sedia e' alta)
+      add('c',T4(lx,ty,Lth/2,rl,Lth,rl,Math.PI/2),M.b);add('c',T4(lx,ty-Ls/2,Lth,rl*.95,Ls,rl*.95),M.b);add('q',T4(lx,ty-Ls,Lth+H*.025,rl*1.15,H*.03,rl*1.9),sho);
+      add('c',T4(e*ax,sh-La*.42,La*.24,ra,La,ra,-.55),M.t);add('q',T4(e*ax*.92,sh-La*.84,La*.52,ra*1.15,ra*1.15,ra*1.15),sk)}                   // mani sulle cosce
+    else{const Ll=H*.44;add('c',T4(lx,rl,Ll/2,rl,Ll,rl,Math.PI/2),M.b);add('q',T4(lx,rl*1.5,Ll+H*.01,rl*1.15,rl*1.7,H*.03),sho);                // gambe distese sul pavimento
+      add('c',T4(e*(ax+La*.05),sh-La*.48,-La*.08,ra,La,ra,.18,e*.1),M.t);add('q',T4(e*(ax+La*.1),sh-La*.95,-La*.16,ra*1.15,ra*1.15,ra*1.15),sk)}}
+  return A}
+function pGeo(mi,p,hs){const key=mi+'|'+p+'|'+(p===1?hs.toFixed(2):0);if(PGC[key])return PGC[key];
+  if(!PG)PG={s:new THREE.SphereGeometry(1,14,10).toNonIndexed(),q:new THREE.SphereGeometry(1,8,6).toNonIndexed(),c:new THREE.CylinderGeometry(1,1,1,10).toNonIndexed(),t:new THREE.CylinderGeometry(.8,1,1,12).toNonIndexed(),k:new THREE.SphereGeometry(1,14,6,0,Math.PI*2,0,Math.PI*.5).toNonIndexed()};
+  const P=[],N=[],K=[],v=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3();
+  for(const [g,m,c] of pParts(PMOD[mi],p,hs)){const a=g.attributes.position,b=g.attributes.normal,col=hx(c);nm.getNormalMatrix(m);
+    for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(m);n.fromBufferAttribute(b,i).applyMatrix3(nm).normalize();P.push(v.x,v.y,v.z);N.push(n.x,n.y,n.z);K.push(col[0],col[1],col[2])}}
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setAttribute('color',new THREE.Float32BufferAttribute(K,3));
+  G.userData.noSty=true;return PGC[key]=G}   // noSty: lo stile Explainer 3D non ne ritocca i colori
+
+let PMAT=null,PRING=null;
+const pGroup=o=>o.f>=0?LAY[o.f].ppl:XREF.pout;
+function pMesh(o){const me=new THREE.Mesh(pGeo(o.m,o.p,o.hs),PMAT);me.position.set(o.x,o.y,o.z);me.rotation.y=o.r;me.castShadow=true;me.userData.pp=o;o.me=me;pGroup(o).add(me)}
+function pUnmesh(o){if(o.me){o.me.parent.remove(o.me);o.me=null}}
+const pSave=()=>{try{localStorage.setItem(PPKEY,JSON.stringify(ppl.map(o=>[o.m,o.p,o.f,+o.x.toFixed(2),+o.y.toFixed(2),+o.z.toFixed(2),+o.r.toFixed(2),+o.hs.toFixed(2)])))}catch(e){}};
+const pCount=()=>{$('pCount').textContent='Persone nella scuola: '+ppl.length+(ppl.length>=PPMAX?' (di più non ce ne stanno)':'')};
+function pSelect(o){psel=o||null;if(!PRING)return;if(PRING.parent)PRING.parent.remove(PRING);$('pSel').style.display=psel?'flex':'none';
+  if(psel){PRING.position.set(psel.x,psel.y+.04,psel.z);pGroup(psel).add(PRING)}
+  if(st.mode==='pop')$('hint').textContent=psel?'Figura scelta: tocca un altro punto per spostarla, oppure usa Gira, Togli o Fatto':'Trascina per ruotare · rotellina o pizzico per lo zoom · tocca il pavimento per mettere una persona, tocca una persona per sceglierla';
+  redraw()}
+function pCatUI(){const box=$('pCat');box.textContent='';
+  PGR.forEach((G,gi)=>{const h=document.createElement('div'),row=document.createElement('div');h.className='ph';h.textContent=G.n;row.className='pg';let k=0;
+    PMOD.forEach((M,i)=>{if(M.g!==gi)return;const b=document.createElement('button');b.type='button';b.className='pv';b.setAttribute('aria-pressed',String(i===pp.cur));b.setAttribute('aria-label',G.s+', figura '+(++k));
+      b.innerHTML=pIcon(M);b.onclick=()=>{pp.cur=i;pSelect(null);pCatUI()};row.appendChild(b)});
+    box.append(h,row)})}
+const pPoseUI=()=>{$('pUp').setAttribute('aria-pressed',String(pp.pose===0));$('pSit').setAttribute('aria-pressed',String(pp.pose===1))};
+const roomAt=(L,x,z)=>{let best=null;for(const q of L.rooms){if(q.T.ext&&q.k!=='t'&&q.k!=='e')continue;const p=.2;if(x>=q.x1-p&&x<=q.x2+p&&z>=q.z1-p&&z<=q.z2+p){const a=(q.x2-q.x1)*(q.z2-q.z1);if(!best||a<best.a)best={q,a}}}return best&&best.q};
+// Un tocco nella modalita' Persone: su una figura la sceglie; sul pavimento mette una figura nuova, oppure sposta quella scelta.
+function popClick(e){if(!ok3d||!PMAT)return;
+  const bb=cv.getBoundingClientRect(),rc=new THREE.Raycaster();scene.updateMatrixWorld(true);rc.setFromCamera(new THREE.Vector2((e.clientX-bb.left)/bb.width*2-1,-((e.clientY-bb.top)/bb.height*2-1)),camera);
+  const figs=[],objs=[];for(const L of LAY.slice(0,3))if(L.g.visible)for(const o of L.ppl.children)if(o.userData.pp)figs.push(o);
+  if(XREF.base.visible)for(const o of XREF.pout.children)if(o.userData.pp)figs.push(o);
+  LAY.forEach((L,i)=>{if(st.vis[i]&&L.g.visible)L.g.traverse(o=>{if(o.isMesh&&o.visible&&o.userData.role&&o.userData.role!=='glass')objs.push(o)})});
+  const hf=rc.intersectObjects(figs,false)[0],h=rc.intersectObjects(objs,false)[0];
+  if(hf&&(!h||hf.distance<h.distance+.05)){pSelect(hf.object.userData.pp);return}
+  let f,x,z,y,low=true,tx,tz;
+  if(h){const L=h.object.userData.L;if(h.object.userData.role==='roof'){toast('Sotto ci sono i locali: solleva i tetti o scegli “Guarda dentro”.');return}
+    const room=roomAt(L,h.point.x,h.point.z);if(!room){toast('Tocca il pavimento di un locale.');return}
+    if('szyxv'.includes(room.k)||room.T.solid){toast('In questo locale non si mettono persone.');return}
+    f=L.f;y=room.y0;low=h.point.y-L.g.position.y-y<.15;tx=h.point.x;tz=h.point.z;x=Math.min(room.x2-.3,Math.max(room.x1+.3,tx));z=Math.min(room.z2-.3,Math.max(room.z1+.3,tz))}
+  else{const hb=XREF.base.visible?rc.intersectObject(XREF.base,true).find(q=>q.object.isMesh&&q.object.parent!==XREF.pout):null;if(!hb)return;
+    if(hb.point.y>.5||hb.point.y<-1){toast('Tocca il terreno, non un edificio o un albero.');return}
+    f=-1;x=tx=hb.point.x;z=tz=hb.point.z;y=hb.point.y;const rm=roomAt(LAY[0],x,z);if(rm&&!rm.T.ext){toast('Per mettere una persona dentro la scuola mostra il piano terra.');return}}
+  const mv=psel,sit=mv?mv.p>0:pp.pose===1,o={m:mv?mv.m:pp.cur,p:0,f,x,y,z,r:Math.atan2(camera.position.x-x,camera.position.z-z),hs:0};
+  if(sit){let s=null,bd=1.15;
+    if(f>=0)for(const q of LAY[f].seats){const d=Math.hypot(q[0]-tx,q[2]-tz);if(d<bd&&Math.abs(q[1]-y)<.6&&!ppl.some(u=>u!==mv&&u.f===f&&u.p===1&&Math.hypot(u.x-q[0],u.z-q[2])<.2)){bd=d;s=q}}
+    if(s){o.p=1;o.x=s[0];o.y=s[1];o.z=s[2];o.hs=s[5];if(s[3]||s[4])o.r=Math.atan2(s[3],s[4])}
+    else if(low)o.p=2;else{toast('Tocca il pavimento, oppure vicino a una sedia libera.');return}}
+  else if(!low){toast('Tocca un punto libero del pavimento.');return}
+  if(o.p!==1&&ppl.some(u=>u!==mv&&u.f===f&&Math.hypot(u.x-o.x,u.z-o.z)<.42)){toast('Qui c’è già una persona.');return}
+  if(mv){pUnmesh(mv);Object.assign(mv,o);pMesh(mv);pSelect(mv)}
+  else{if(ppl.length>=PPMAX){toast('Ci sono già '+PPMAX+' persone: per aggiungerne togline qualcuna.');return}ppl.push(o);pMesh(o)}
+  pSave();pCount();redraw()}
+if(ok3d){
+  PMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:0,envMapIntensity:.45});
+  PRING=new THREE.Mesh(new THREE.RingGeometry(.3,.44,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(0xF2C230).convertSRGBToLinear(),transparent:true,opacity:.95,depthTest:false,toneMapped:false}));PRING.renderOrder=4;
+  LAY.slice(0,3).forEach(L=>{L.ppl=new THREE.Group();L.g.add(L.ppl)});XREF.pout=new THREE.Group();XREF.base.add(XREF.pout);
+  try{for(const a of (JSON.parse(localStorage.getItem(PPKEY))||[]).slice(0,PPMAX)){const [m,p,f,x,y,z,r,hs]=a;
+      if(PMOD[m]&&[0,1,2].includes(p)&&[-1,0,1,2].includes(f)&&[x,y,z,r,hs].every(Number.isFinite)){const o={m,p,f,x,y,z,r,hs:Math.min(1,Math.max(0,hs))};ppl.push(o);pMesh(o)}}}catch(e){}
+  pCatUI();pPoseUI();pCount();
+  $('mPop').onclick=()=>setMode('pop');
+  $('pUp').onclick=()=>{pp.pose=0;pPoseUI()};$('pSit').onclick=()=>{pp.pose=1;pPoseUI()};
+  $('pRot').onclick=()=>{if(!psel)return;psel.r+=Math.PI/4;psel.me.rotation.y=psel.r;pSave();redraw()};
+  $('pDel').onclick=()=>{if(!psel)return;const o=psel;pSelect(null);pUnmesh(o);ppl.splice(ppl.indexOf(o),1);pSave();pCount();redraw()};
+  $('pOk').onclick=()=>pSelect(null);
+  $('pClear').onclick=()=>{if(!ppl.length||!confirm('Tolgo tutte le persone dalla scuola?'))return;pSelect(null);for(const o of ppl)pUnmesh(o);ppl.length=0;pSave();pCount();redraw()};
+}
+
+window.__xm=xm;xm.dbg={view,cam,pr,prMake,prSet,prLay,setStyle,STY,ppl,pp,setMode};   // solo per le prove: da console si puo' spostare la slitta lungo il percorso (xm.d, in metri) e la vista (xm.dbg.view)
 
 apply();domo();select(null);
 }
