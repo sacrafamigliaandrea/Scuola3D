@@ -195,7 +195,7 @@ body.xmas .fig.cine #tag{z-index:3}
 .xgSeal{display:none;position:absolute;left:18px;bottom:8px;width:78px;height:78px;border-radius:50%;place-items:center;transform:rotate(-9deg);font:700 10.5px "Titillium Web",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4),inset 0 0 0 4px rgba(255,255,255,.22)}
 .xgSeal.s{display:grid;background:radial-gradient(circle at 35% 30%,#E0B142,#9A6E08 72%)}
 .xgSeal.c{display:grid;background:radial-gradient(circle at 35% 30%,#3F72D8,#123E90 72%)}
-#xgMsg{margin:0;font-size:15px;min-height:1.3em}
+#xgMsg{margin:0;font-size:15px;min-height:1.3em;white-space:pre-line}
 #xgMsg.w{color:var(--warn);font-weight:600}
 .xgm .btn:disabled{opacity:.55;cursor:not-allowed}
 </style>
@@ -249,7 +249,7 @@ body.xmas .fig.cine #tag{z-index:3}
       <div class="row"><button class="btn primary" id="xtDone">Fatto</button><button class="btn" id="xtClear">Ricomincia</button></div>
       <div class="xgb">
         <h3 class="xgh">Un pensiero in dono</h3>
-        <p class="note">Quando l’albero è pronto, scrivi una pergamena per una persona adulta della scuola: un grazie, un ricordo, un augurio. È anonima, e decidi tu se consegnarla o tenerla segreta.</p>
+        <p class="note">Quando l’albero è pronto, scrivi una pergamena per una persona adulta della scuola: un grazie, un ricordo, un augurio. È anonima. Decidi tu se farla consegnare alla persona o tenerla segreta.</p>
         <div class="row" style="margin-top:0"><button class="btn" id="xgOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7v11a2 2 0 0 1-4 0v-1h2"/><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10"/><path d="M6 20h11a3 3 0 0 0 3-3"/><path d="M12 9.500h4M12 13h4"/></svg><span id="xgOpenT">Scrivi una pergamena</span></button></div>
         <p class="note" id="xgState" style="margin:6px 0 0"></p>
       </div>
@@ -346,7 +346,7 @@ body.xmas .fig.cine #tag{z-index:3}
   <div class="xgTop"><h2 id="xgTitle">La tua pergamena</h2><button class="ib2" id="xgX" aria-label="Chiudi la pergamena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="xgGrid" id="xgGrid">
     <div id="xgEdit">
-      <p class="note">Regala un pensiero a una persona adulta della scuola: un grazie, un ricordo, un augurio. La pergamena è anonima: non c’è scritto chi sei. Alla fine decidi tu se consegnarla o tenerla segreta.</p>
+      <p class="note">Regala un pensiero a una persona adulta della scuola: un grazie, un ricordo, un augurio. La pergamena è anonima: non c’è scritto chi sei. Alla fine decidi tu se farla consegnare alla persona o tenerla segreta.</p>
       <div class="xgRow"><label class="pl">A chi la dedichi?<select id="xgRole"></select></label><label class="pl">Come si chiama?<input id="xgName" maxlength="40" autocomplete="off" placeholder="es. maestra Anna"></label></div>
       <div class="xl">Se vuoi, parti da qui</div>
       <div class="xo" id="xgStart" style="grid-template-columns:repeat(3,1fr)"></div>
@@ -908,7 +908,7 @@ let ok3d=typeof THREE!=='undefined',renderer,scene,camera,dirty=true;
 const SKEY='modellinoScuola.stile.v1',STY={on:true};try{STY.on=localStorage.getItem(SKEY)!=='realistico'}catch(e){}   // stile "Explainer 3D" (predefinito) oppure realistico
 const pr={on:false,tool:'col',cur:0,ev:null,saved:{},keep:null,geo:null};
 const xt={items:[],gifts:[],tool:null,g:null,fx:null,cones:[],om:[],gm:[],lm:[],mats:{},geo:null,hint:'',show:null,flash:0,dk:0,ct:0,cam:0};   // albero di Natale (sezione 11): dichiarato qui perche' domo(), click() e i comandi della camera lo leggono
-const xg={st:'bozza',role:0,name:'',text:'',id:'',sent:0,last:0,warn:'',m:null};   // pergamena (sezione 12): vive solo in memoria, vedi la nota in testa alla sezione
+const xg={st:'bozza',ch:0,role:0,name:'',text:'',id:'',sent:0,last:0,warn:'',m:null};   // pergamena (sezione 12): vive solo in memoria, vedi la nota in testa alla sezione
 const pp={cur:0,pose:0};let ppl=[],psel=null;   // modalita' Persone (sezione 10): figura e posa scelte, persone messe, persona selezionata   // modalita' Stampa (sezione 9): dichiarato qui perche' domo() e click() lo leggono
 const cam={T:null,r:150,th:.55,ph:.95},LAY=[],st={gap:0,focus:null,vis:[1,1,1,1],lab:true,fur:true,low:false,spin:false,sel:null,mode:'lab'};
 let HL,baseLab,mkTag,editing=null,ZM=[],LIGHTS=null,MAT=null,XREF={},finish=()=>{};
@@ -2460,58 +2460,69 @@ if(ok3d){const hx6=c=>'#'+c.toString(16).padStart(6,'0'),mk=(tag,cls,txt)=>{cons
 /* ====================================================================================================
    12. LA PERGAMENA: UN PENSIERO IN DONO (richiesta di Andrea del 29/11/2026)
    Dopo aver allestito l'albero lo studente scrive un pensiero per una persona adulta della scuola (docente, educatrice o
-   educatore, dirigente, personale) e lo vede su una pergamena. Poi decide lui:
-   - TIENILA SEGRETA: la pergamena resta solo sullo schermo. Non viene inviata e NON viene salvata nel browser: i computer
-     della scuola sono condivisi, e un salvataggio la farebbe trovare a chi si siede dopo. Sparisce chiudendo la pagina.
-   - CONSEGNALA: prima compare l'avviso sulla privacy (niente nome, cognome, classe, dettagli che fanno riconoscere),
-     poi la pergamena parte verso un foglio Google che legge soltanto Andrea. Per questo lo studente puo' nominare la
-     persona: i nomi non compaiono da nessuna parte nel sito.
-   Anonimato: partono solo ruolo, nome del destinatario, testo e un codice a caso (crypto.randomUUID) che serve al foglio
-   per scartare i doppioni quando si riprova. Niente nome, classe, computer o ora.
+   educatore, dirigente, personale) e lo vede su una pergamena. Poi decide lui, e in tutti e due i casi la pergamena parte
+   verso un foglio Google che legge soltanto Andrea (decisione sua del 29/11/2026; nella prima versione "segreta" voleva
+   dire "non inviata"):
+   - TIENILA SEGRETA: la legge soltanto Andrea, nel foglio. Non viene mostrata a nessun altro.
+   - CONSEGNALA: Andrea la stampa su un foglio A4 (menu "Pergamene" del foglio Google) e la porta alla persona.
+   Lo studente deve saperlo PRIMA di scegliere: chi legge e' scritto sopra i due pulsanti, nell'avviso di conferma e nel
+   messaggio finale. Se cambia il destino delle pergamene vanno cambiati questi testi, non solo lo script.
+   Prima dell'invio compare sempre l'avviso sulla privacy (niente nome, cognome, classe, dettagli che fanno riconoscere).
+   Per questo lo studente puo' nominare la persona: i nomi non compaiono da nessuna parte nel sito.
+   La pergamena NON viene salvata nel browser: i computer della scuola sono condivisi, e un salvataggio la farebbe trovare
+   a chi si siede dopo. Chi non vuole farla leggere a nessuno chiude senza inviare: la bozza sparisce con la pagina.
+   Anonimato: partono solo scelta, ruolo, nome del destinatario, testo e un codice a caso (crypto.randomUUID) che serve al
+   foglio per riconoscere la stessa pergamena quando si riprova. Niente nome, classe, computer o ora.
    Invio: POST a un'app web di Apps Script con il corpo in text/plain (richiesta "semplice", senza preflight CORS); la
-   risposta e' JSON e la consegna si dichiara riuscita SOLO se torna {ok:true}. Niente ripiego "no-cors": con una
-   distribuzione sbagliata (accesso non "Chiunque") risponderebbe la pagina di accesso di Google e una risposta opaca
-   farebbe dire "consegnata" a una pergamena mai arrivata.
+   risposta e' JSON e l'invio si dichiara riuscito SOLO se torna {ok:true,v:2}. v e' la versione dello script: quello
+   vecchio (senza v) non registra la scelta, e una pergamena da consegnare resterebbe senza destino; meglio dire allo
+   studente che non e' partita. Niente ripiego "no-cors": con una distribuzione sbagliata (accesso non "Chiunque")
+   risponderebbe la pagina di accesso di Google e una risposta opaca farebbe dire "inviata" a una pergamena mai arrivata.
+   Se l'invio cade a meta' (riga scritta, risposta persa) e lo studente cambia testo o scelta e riprova, lo script
+   aggiorna la riga che ha lo stesso codice: vale l'ultima scelta.
    Lo script del foglio sta in sorgenti/pergamene_apps_script.gs (non pubblicato), con le istruzioni in testa.
-   Senza indirizzo in XGURL la consegna e' spenta: si puo' scrivere e tenere segreta.
+   Senza indirizzo in XGURL l'invio e' spento: si puo' scrivere, ma i due pulsanti restano spenti.
    ==================================================================================================== */
 const XGURL='https://script.google.com/macros/s/AKfycbxs_hXyn27WBuyWb4xTYn2bmQUDAXMzepVtdZgsh08FUtoPLXE12jZnQ68-96GS8VYFbw/exec';   // indirizzo dell'app web di Apps Script (finisce con /exec)
 const XGR=['Docente','Educatrice o educatore','Dirigente','Personale della scuola'],XGS=['Grazie perché ','Mi ricorderò di quando ','Il mio augurio è '],XGMAX=300,XGSEND=5;
 const xgTxt=s=>String(s).replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
 const xgId=()=>{try{return crypto.randomUUID()}catch(e){return 'p-'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12)}};   // solo caso: nessuna data dentro il codice
-const XGM={bozza:'',conferma:'Prima di consegnarla proteggi la tua privacy: rileggi e controlla di non aver scritto il tuo nome, il cognome, la classe o dettagli che fanno capire chi sei o chi sono i tuoi compagni. La pergamena parte senza il tuo nome e la legge soltanto il prof. Andrea Cerioli.',
-  segreta:'La pergamena è segreta: resta solo su questo schermo. Non è stata inviata né salvata, e sparisce quando chiudi o ricarichi la pagina.',invio:'Consegna in corso…',consegnata:'Pergamena consegnata, senza il tuo nome. Grazie per il tuo pensiero.'};
+// i testi che dicono allo studente chi leggera' la pergamena: conferma ha due versioni, [segreta, da consegnare]
+const XGP='rileggi e controlla di non aver scritto il tuo nome, il cognome, la classe o dettagli che fanno capire chi sei o chi sono i tuoi compagni. ';
+const XGM={bozza:'Tienila segreta: la legge soltanto il prof. Andrea Cerioli.\nConsegnala: il prof. Cerioli la stampa e la porta alla persona a cui l’hai dedicata.\nIn tutti e due i casi parte senza il tuo nome.',
+  conferma:['Prima di inviarla proteggi la tua privacy: '+XGP+'La pergamena segreta parte senza il tuo nome: la legge soltanto il prof. Andrea Cerioli e non viene mostrata a nessun altro.',
+    'Prima di consegnarla proteggi la tua privacy: '+XGP+'La pergamena parte senza il tuo nome: il prof. Andrea Cerioli la legge, la stampa e la porta alla persona a cui l’hai dedicata. Sul foglio non c’è scritto chi sei.'],
+  invio:'Invio in corso…',segreta:'Pergamena segreta inviata, senza il tuo nome: la legge soltanto il prof. Andrea Cerioli. Grazie per il tuo pensiero.',
+  consegnata:'Pergamena consegnata, senza il tuo nome: il prof. Andrea Cerioli la stamperà e la porterà alla persona a cui l’hai dedicata. Grazie per il tuo pensiero.'};
 // la pergamena: dedica, ruolo, testo, contatore, sigillo
 function xgPaper(){const nm=xgTxt(xg.name),tx=xgTxt(xg.text),b=$('xgPBody'),s=xg.st,seal=$('xgSeal');$('xgPTo').textContent='Per '+(nm||'…');$('xgPRo').textContent=XGR[xg.role];b.textContent=tx||'Qui comparirà il tuo pensiero.';b.classList.toggle('xph',!tx);
   $('xgCnt').textContent=xg.text.length+' di '+XGMAX;seal.className='xgSeal'+(s==='segreta'?' s':s==='consegnata'?' c':'');seal.textContent=s==='segreta'?'Segreta':s==='consegnata'?'Consegnata':''}
-function xgRender(){const s=xg.st,edit=s==='bozza',msg=$('xgMsg'),act=$('xgAct');$('xgEdit').style.display=edit?'':'none';$('xgGrid').classList.toggle('ro',!edit);xgPaper();
-  msg.textContent=xg.warn||(edit&&!XGURL?'Su questa copia la consegna non è ancora attiva: puoi scrivere la pergamena e tenerla segreta.':XGM[s]);msg.className=xg.warn?'w':'';
+function xgRender(){const s=xg.st,edit=s==='bozza',msg=$('xgMsg'),act=$('xgAct'),mt=XGM[s];$('xgEdit').style.display=edit?'':'none';$('xgGrid').classList.toggle('ro',!edit);xgPaper();
+  msg.textContent=xg.warn||(edit&&!XGURL?'Su questa copia l’invio delle pergamene non è attivo: puoi scriverla, ma non parte.':Array.isArray(mt)?mt[xg.ch]:mt);msg.className=xg.warn?'w':'';
   act.textContent='';const B=(t,f,pri,dis)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(pri?' primary':'');b.textContent=t;b.disabled=!!dis;b.onclick=f;act.appendChild(b)};
-  if(edit){B('Tienila segreta',()=>xgGo('segreta'));B('Consegnala',()=>xgGo('conferma'),1,!XGURL)}
-  else if(s==='conferma'){B('Torna a scrivere',()=>xgGo('bozza'));B('Consegna la pergamena',xgSend,1)}
-  else if(s==='segreta'){B('Strappala',xgTear);B('Torna a scrivere',()=>xgGo('bozza'));B('Consegnala',()=>xgGo('conferma'),1,!XGURL)}
-  else if(s==='invio')B('Consegna in corso…',()=>{},1,1);
+  if(edit){B('Tienila segreta',()=>xgGo('conferma',0),0,!XGURL);B('Consegnala',()=>xgGo('conferma',1),1,!XGURL)}
+  else if(s==='conferma'){B('Torna a scrivere',()=>xgGo('bozza'));B(xg.ch?'Consegna la pergamena':'Invia la pergamena segreta',xgSend,1)}
+  else if(s==='invio')B('Invio in corso…',()=>{},1,1);
   else{B('Scrivine un’altra',xgNew);B('Chiudi',xgClose,1)}
   $('xgOpenT').textContent=s==='segreta'||s==='consegnata'?'Apri la tua pergamena':xgTxt(xg.text)?'Continua la pergamena':'Scrivi una pergamena';
-  $('xgState').textContent=s==='segreta'?'Hai una pergamena segreta: resta qui finché tieni aperta la pagina.':s==='consegnata'?'Pergamena consegnata, senza il tuo nome.':''}
-// cambia stato; per lasciare la bozza servono un destinatario e almeno una frase
-function xgGo(s){xg.warn='';if(s!=='bozza'){if(xgTxt(xg.name).length<2){xg.warn='Scrivi il nome della persona a cui la dedichi.';xgRender();$('xgName').focus();return}if(xgTxt(xg.text).length<10){xg.warn='Il pensiero è troppo corto: scrivi almeno una frase.';xgRender();$('xgText').focus();return}}
-  xg.st=s;xgRender();xgMesh();if(s==='bozza')$('xgText').focus()}
-function xgNew(){Object.assign(xg,{st:'bozza',role:0,name:'',text:'',id:xgId(),warn:''});$('xgRole').value='0';$('xgName').value='';$('xgText').value='';xgRender();xgMesh();if($('xgModal').style.display==='flex')$('xgName').focus()}
-function xgTear(){if(confirm('Strappo la pergamena? Il testo andrà perso.'))xgNew()}
+  $('xgState').textContent=s==='segreta'?'Pergamena segreta inviata: la legge soltanto il prof. Cerioli.':s==='consegnata'?'Pergamena consegnata: verrà stampata e portata alla persona.':''}
+// cambia stato; per lasciare la bozza servono un destinatario e almeno una frase. ch e' la scelta: 0 segreta, 1 da consegnare
+function xgGo(s,ch){xg.warn='';if(s!=='bozza'){if(xgTxt(xg.name).length<2){xg.warn='Scrivi il nome della persona a cui la dedichi.';xgRender();$('xgName').focus();return}if(xgTxt(xg.text).length<10){xg.warn='Il pensiero è troppo corto: scrivi almeno una frase.';xgRender();$('xgText').focus();return}}
+  if(ch!=null)xg.ch=ch;xg.st=s;xgRender();xgMesh();if(s==='bozza')$('xgText').focus()}
+function xgNew(){Object.assign(xg,{st:'bozza',ch:0,role:0,name:'',text:'',id:xgId(),warn:''});$('xgRole').value='0';$('xgName').value='';$('xgText').value='';xgRender();xgMesh();if($('xgModal').style.display==='flex')$('xgName').focus()}
 function xgOpen(){if(!xg.id)xg.id=xgId();$('xgModal').style.display='flex';xgRender();(xg.st==='bozza'?$(xgTxt(xg.name)?'xgText':'xgName'):$('xgX')).focus()}
 function xgClose(){$('xgModal').style.display='none';$('xgOpen').focus()}
-// consegna: al massimo XGSEND per pagina e una ogni 15 s (lo script del foglio ha il suo tetto orario); riuscita solo se il foglio risponde {ok:true}
+// invio (segreta o da consegnare): al massimo XGSEND per pagina e uno ogni 15 s (lo script del foglio ha il suo tetto orario); riuscito solo se il foglio risponde {ok:true,v:2}
 async function xgSend(){if(xg.st!=='conferma'||!XGURL)return;
-  if(xg.sent>=XGSEND){xg.warn='Da questa pagina hai già consegnato '+XGSEND+' pergamene: per oggi può bastare.';xgRender();return}
-  if(Date.now()-xg.last<15000){xg.warn='Aspetta qualche secondo prima di consegnarne un’altra.';xgRender();return}
+  if(xg.sent>=XGSEND){xg.warn='Da questa pagina hai già inviato '+XGSEND+' pergamene: per oggi può bastare.';xgRender();return}
+  if(Date.now()-xg.last<15000){xg.warn='Aspetta qualche secondo prima di inviarne un’altra.';xgRender();return}
   xg.warn='';xg.st='invio';xgRender();let ok=false,full=false;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
-  try{const r=await fetch(XGURL,{method:'POST',body:JSON.stringify({v:1,id:xg.id,ruolo:XGR[xg.role],nome:xgTxt(xg.name),testo:xgTxt(xg.text)}),signal:ac.signal}),j=await r.json();ok=!!(j&&j.ok);full=!ok&&!!j&&j.err==='troppe'}catch(e){}
+  try{const r=await fetch(XGURL,{method:'POST',body:JSON.stringify({v:2,id:xg.id,scelta:xg.ch?'consegna':'segreta',ruolo:XGR[xg.role],nome:xgTxt(xg.name),testo:xgTxt(xg.text)}),signal:ac.signal}),j=await r.json();ok=!!(j&&j.ok&&j.v>=2);full=!ok&&!!j&&j.err==='troppe'}catch(e){}
   clearTimeout(tm);
-  if(ok){xg.st='consegnata';xg.sent++;xg.last=Date.now()}
-  else{xg.st='conferma';xg.warn=full?'In questo momento sono arrivate troppe pergamene tutte insieme: riprova tra un po’. La tua è ancora qui.':'Non sono riuscito a consegnarla: controlla la connessione e riprova. La pergamena è ancora qui.'}
+  if(ok){xg.st=xg.ch?'consegnata':'segreta';xg.sent++;xg.last=Date.now()}
+  else{xg.st='conferma';xg.warn=full?'In questo momento sono arrivate troppe pergamene tutte insieme: riprova tra un po’. La tua è ancora qui.':'Non sono riuscito a inviarla: controlla la connessione e riprova. La pergamena è ancora qui.'}
   xgRender();xgMesh()}
-// il rotolo sotto l'albero: compare quando la pergamena e' segreta (nastro e sigillo oro) o consegnata (blu). xtBuild lo rimette a ogni rifacimento dell'albero
+// il rotolo sotto l'albero: compare quando la pergamena e' partita, segreta (nastro e sigillo oro) o consegnata (blu). xtBuild lo rimette a ogni rifacimento dell'albero
 function xgMesh(){if(!ok3d||!xt.g)return;if(xg.m&&xg.m.parent)xg.m.parent.remove(xg.m);xg.m=null;if(xg.st!=='segreta'&&xg.st!=='consegnata'){redraw();return}
   const h=xt.h,G=xtGeo(),m=new THREE.Group(),L=h*.15,R=h*.017,col=xg.st==='segreta'?0xD4A017:0x123E90,soft={metalness:0,roughness:.8,envMapIntensity:.4},
     add=(geo,mat,x,y,z,sx,sy,sz,rz)=>{const me=new THREE.Mesh(geo,mat);me.position.set(x,y,z);me.scale.set(sx,sy,sz);if(rz)me.rotation.z=rz;me.castShadow=true;m.add(me)};
