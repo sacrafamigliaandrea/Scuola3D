@@ -709,8 +709,20 @@ function bar(B,r){const y=r.y0,x=r.x2-5.4,w=0x8A5A3A;                      // ba
   B.box(x,y,r.z1+2.2,x+.7,y+1.1,r.z2-.5,w,{t:0x2E2A28});B.box(x,y,r.z1+2.2,r.x2-.4,y+1.1,r.z1+2.9,w,{t:0x2E2A28});B.box(r.x2-.5,y,r.z1+3.2,r.x2-.1,y+2,r.z2-.4,0x6B4A35);
   for(let i=0;i<4;i++)for(let j=0;j<2;j++){const tx=r.x1+1.6+i*2.6,tz=r.z1+1.6+j*2.6;rbx(B,tx,y+.72,tz,.75,.04,.75,.37,0xE9E2D2);rbx(B,tx,y,tz,.1,.72,.1,.05,C.dark);rbx(B,tx,y,tz,.42,.03,.42,.2,C.dark);   // tavolino tondo
     chair(B,tx-.65,y,tz,0x7A5C45,-1,0);chair(B,tx+.65,y,tz,0x7A5C45,1,0)}}
-function veranda(B,r){const y=r.y0,W=r.x2-r.x1,n=Math.floor(W/3.2);
-  for(let i=0;i<n;i++)for(const z of [r.z1+1.5,r.z2-1.5]){const x=r.x1+1.6+i*3.2;rbx(B,x,y+.72,z,.8,.04,.8,.39,0xE9E2D2);rbx(B,x,y,z,.1,.72,.1,.05,C.dark);rbx(B,x,y,z,.44,.03,.44,.21,C.dark);chair(B,x-.68,y,z,0x4F6D7A,-1,0);chair(B,x+.68,y,z,0x4F6D7A,1,0)}}
+// Veranda del bar: la galleria vetrata lunga 26 m tra il bar e il campo da basket. Non ci sono foto dell'interno: arredo
+// indicativo da sala del bar (due file di tavolini, panche lungo la parete del bar, piante in vaso). Davanti a ogni porta
+// (lette da L.doors, quindi anche se cambiano) resta libero il passaggio. Colori decisi: dietro la vetrata devono leggersi.
+function veranda(B,r,L){const y=r.y0,dn=[],ds=[];
+  for(const d of L.doors){if(!d.hor)continue;const q=[(d.a+d.b)/2,(d.b-d.a)/2+.75];if(Math.abs(d.f-r.z1)<.6)dn.push(q);else if(Math.abs(d.f-r.z2)<.6)ds.push(q)}
+  const free=(x,arr,m)=>!arr.some(q=>Math.abs(x-q[0])<q[1]+m);
+  const table=(x,z,ch)=>{rbx(B,x,y+.72,z,.8,.04,.8,.39,0xE2B77C,0xB98646);rbx(B,x,y,z,.1,.72,.1,.05,C.dark);rbx(B,x,y,z,.44,.03,.44,.21,C.dark);chair(B,x-.68,y,z,ch,-1,0);chair(B,x+.68,y,z,ch,1,0)};
+  const plant=(x,z)=>{rbx(B,x,y,z,.46,.48,.46,.22,0xD98A4E);rbx(B,x,y+.48,z,.52,.05,.52,.25,0xB96A34);
+    rbx(B,x,y+.53,z,.62,.26,.62,.3,0x2F8F46);rbx(B,x,y+.76,z,.84,.34,.84,.41,0x3EA655);rbx(B,x,y+1.08,z,.6,.28,.6,.29,0x57B968)};
+  for(let x=r.x1+1.6;x<r.x2-1.2;x+=3.2){if(free(x,dn,.9))table(x,r.z1+1.55,C.blue);if(free(x,ds,.9))table(x,r.z2-1.45,0xE5A93B)}
+  // panche contro la parete del bar, tra una porta e l'altra
+  for(let x=r.x1+3.2;x<r.x2-2.6;x+=6.4)if(free(x,dn,1.4)){rbx(B,x,y+.42,r.z1+.3,2,.06,.44,.05,C.wood2);bx(B,x,y+.48,r.z1+.1,2,.42,.05,C.wood2);for(const e of [-.85,.85])bx(B,x+e,y,r.z1+.3,.06,.42,.4,C.dark)}
+  for(const [x,z] of [[r.x1+.55,r.z1+.55],[r.x1+.55,r.z2-.55],[r.x2-.55,r.z1+.55],[r.x2-.55,r.z2-.55]])plant(x,z);
+  for(let x=r.x1+4.8;x<r.x2-3;x+=6.4)if(free(x,ds,.6))plant(x,r.z2-.5)}
 function ufficio(B,r){const y=r.y0,W=r.x2-r.x1,D=r.z2-r.z1;if(Math.min(W,D)<2.4)return;const cx=(r.x1+r.x2)/2,cz=(r.z1+r.z2)/2;
   if(r.id==='seg'){B.box(r.x1+.6,y,cz-.35,r.x2-.6,y+1.05,cz+.35,C.wood,{t:0xF3EFE4});for(const dx of [-1.1,1.1]){bx(B,cx+dx,y+.72,r.z1+1.6,1.5,.04,.75,C.desk);bx(B,cx+dx,y,r.z1+1.6,1.1,.72,.1,C.dark);chair(B,cx+dx,y,r.z1+.95,C.blue,0,-1)}return}
   desk(B,cx,y,cz,1.5,.75,C.wood);bx(B,cx-.3,y+.76,cz,.5,.34,.04,C.scr);bx(B,cx-.3,y+.76,cz,.06,.1,.12,0xC9CDD2);chair(B,cx,y,cz-.65,C.blue,0,-1);chair(B,cx,y,cz+.7,0x6C7A89,0,1);
@@ -768,7 +780,7 @@ function furnish(B,r,L){const o=r.o,k=r.k;if(o.noF)return;
   else if(k==='u')ufficio(B,r);else if(k==='d')docenti(B,r);
   else if(k==='l')labinfo(B,r);
   else if(k==='g')palestra(B,r);else if(k==='m')mensa(B,r);else if(k==='q'&&r.id==='cuc')cucina(B,r);
-  else if(k==='b'&&r.id==='bar')bar(B,r);else if(k==='w')veranda(B,r);else if(k==='h')magna(B,r);
+  else if(k==='b'&&r.id==='bar')bar(B,r);else if(k==='w')veranda(B,r,L);else if(k==='h')magna(B,r);
   else if(k==='c'&&(r.id==='cn'||r.id==='ce'))corridoio(B,r,L);else if(k==='k'&&(r.id==='cw'||r.id==='c2'))comune(B,r)}
 function flight(B,x1,z1,x2,z2,dir,ya,yb,col){const n=Math.max(3,Math.round((yb-ya)/.172)),hor=dir==='E'||dir==='W',len=hor?x2-x1:z2-z1,st=len/n,ri=(yb-ya)/n;
   for(let i=0;i<n;i++){const k=(dir==='E'||dir==='S')?i:n-1-i,a=(hor?x1:z1)+k*st,y1=ya+Math.max(0,i*ri-.2),y2=ya+(i+1)*ri;
@@ -1185,6 +1197,7 @@ function apply(){
   $('gap').value=Math.round(st.gap*100);
   $('tag').textContent=st.focus!==null?'Dentro: '+FLOOR[st.focus].toLowerCase():st.gap>.02?'Sandwich aperto':'Scuola chiusa';
   cam.T.y=st.focus!==null?LAY[st.focus].tgt+st.focus*3.6:4+st.gap*GAP*1.2;
+  domo();   // i vetri dipendono anche da "Guarda dentro" (vedi domo)
   redraw()}
 $('layers').innerHTML=[3,2,1,0].map(i=>`<div class="lay" data-i="${i}"><button class="ib" data-eye="${i}"></button><div class="nm"><b>${FLOOR[i]}</b><span>${SUB[i]}</span></div>${i<3?`<button class="btn" data-focus="${i}" style="min-height:36px;font-size:14px">Guarda dentro</button>`:'<span></span>'}</div>`).join('');
 document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.eye;st.vis[i]=st.vis[i]?0:1;apply()}));
@@ -1320,7 +1333,7 @@ function domo(){if(!ok3d)return;const X=xm.on,N=(dom.night&&!pr.on)||X,E=STY.on&
   if(pr.on&&!pr.ev.sky)fig.style.background='#FFFFFF';   // Stampa: sfondo bianco, come sul foglio
   ZM.forEach((M,i)=>{const z=dz[i],q=X?{on:true,t:z.t,tr:z.tr}:z,k=q.on?(X?[4.4,3.8,2.9]:N?[9,7.8,5.8]:[1.3,1.24,1.1]):[1,1,1];   // in spazio lineare, prima del tono ACES
     M.c.color.setRGB(k[0],k[1],k[2]);for(const t in M.t)M.t[t].color.setRGB(k[0],k[1],k[2]);
-    if(N){sc(M.g.color,q.on?0xFFE2A0:0x1B2A44);sc(M.g.emissive,q.on?(X?0xC98A2A:0xFFC860):0x000000);M.g.opacity=q.on?(X?.5:.92):.6}else{sc(M.g.color,E?0xC4E7FA:0x9CCBEA);M.g.emissive.set(0x000000);M.g.opacity=E?.5:.34}
+    if(N){sc(M.g.color,q.on?0xFFE2A0:0x1B2A44);sc(M.g.emissive,q.on?(X?0xC98A2A:0xFFC860):0x000000);M.g.opacity=q.on?(X?.5:.92):.6}else{sc(M.g.color,E?0xC4E7FA:0x9CCBEA);M.g.emissive.set(0x000000);M.g.opacity=E?(st.focus!==null?.2:.5):.34}   // Explainer: vetri pieni a scuola chiusa, quasi trasparenti quando si guarda dentro un piano (altrimenti gli arredi dietro le vetrate spariscono)
     sc(M.lamp.color,q.on?0xFFF3B8:N?0x2A2F3A:0x8E949C);
     if(dom.termo){const c=tCol(q.t);M.ov.color.setRGB(sl(c[0]),sl(c[1]),sl(c[2]));M.ov.opacity=.6}else{sc(M.ov.color,0xF2C230);M.ov.opacity=.38}
     sc(M.halo.color,q.tr>0?0xFF3020:0x35B5FF);if(!q.tr)M.halo.opacity=0});
