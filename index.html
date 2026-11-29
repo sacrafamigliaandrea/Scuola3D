@@ -198,6 +198,32 @@ body.xmas .fig.cine #tag{z-index:3}
 #xgMsg{margin:0;font-size:15px;min-height:1.3em;white-space:pre-line}
 #xgMsg.w{color:var(--warn);font-weight:600}
 .xgm .btn:disabled{opacity:.55;cursor:not-allowed}
+/* 13. area docente */
+.adLink{background:none;border:0;padding:0 2px;font:inherit;color:var(--blue2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#adModal{position:fixed;inset:0;background:rgba(8,14,30,.78);z-index:31;display:none;align-items:center;justify-content:center;padding:16px}
+.adm{background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 18px 16px;width:min(1040px,96vw);max-height:95vh;overflow:auto;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.adm .btn:disabled{opacity:.55;cursor:not-allowed}
+#adLogin{max-width:420px}
+.adTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#adCnt{font-weight:700;color:var(--blue2);margin-right:auto}
+.adTop .btn{min-height:34px;font-size:14px}
+.adCk{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.adCk input,.adIt input{width:17px;height:17px;margin:0;accent-color:var(--blue);cursor:pointer}
+.adMain{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-top:10px}
+#adList{max-height:min(60vh,560px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.adIt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.adIt input{margin-top:3px}
+.adIt.cur{background:var(--bg)}
+.adIt.off h4,.adIt.off p{opacity:.5}
+.adIt h4{margin:0;font-size:15px;overflow-wrap:anywhere}
+.adIt small{display:block;color:var(--sub);font-weight:600;font-size:12px}
+.adIt p{margin:2px 0 0;font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+.adIt em{font-style:normal;font-weight:600;font-size:12px;color:var(--warn)}
+.adEmpty{padding:30px 20px;text-align:center;color:var(--sub)}
+#adCv{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+#adMsg{margin:0;font-size:15px;min-height:1.3em}
+#adMsg.w{color:var(--warn);font-weight:600}
+@media(max-width:760px){.adMain{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -359,7 +385,22 @@ body.xmas .fig.cine #tag{z-index:3}
   <p id="xgMsg" role="status"></p>
   <div class="row" id="xgAct" style="margin-top:0"></div>
 </div></div>
-<footer>Scuola Sacra Famiglia · Orzinuovi (BS) — modellino ricavato dalle planimetrie di piano terra, primo e secondo piano. A cura di Andrea Cerioli, Animatore Digitale</footer>
+<div id="adModal" role="dialog" aria-modal="true" aria-labelledby="adTitle"><div class="adm">
+  <div class="xgTop"><h2 id="adTitle">Area docente · Pergamene da consegnare</h2><button class="ib2" id="adX" aria-label="Chiudi l’area docente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <form id="adLogin" autocomplete="off">
+    <p class="note">Qui si stampano le pergamene che gli studenti hanno scelto di far consegnare. Serve la password del pannello, quella impostata nel foglio Google delle pergamene. Le pergamene segrete non compaiono.</p>
+    <label class="pl">Password del pannello<input type="password" id="adKey" autocomplete="off" maxlength="200"></label>
+    <div class="row"><button class="btn primary" id="adGo" type="submit">Entra</button></div>
+  </form>
+  <div id="adPanel" style="display:none">
+    <div class="adTop"><span id="adCnt"></span><button class="btn" id="adSelAll" type="button">Tutte</button><button class="btn" id="adSelNone" type="button">Nessuna</button>
+      <label class="adCk"><input type="checkbox" id="adAll">Mostra anche le già stampate</label><label class="adCk"><input type="checkbox" id="adBg" checked>Fondo color pergamena</label></div>
+    <div class="adMain"><div id="adList"></div><div><canvas id="adCv" width="630" height="891" aria-label="Anteprima della pagina A4"></canvas><p class="note" style="text-align:center;margin:4px 0 0">Anteprima della pagina A4</p></div></div>
+  </div>
+  <p id="adMsg" role="status"></p>
+  <div class="row" id="adAct" style="margin-top:0"></div>
+</div></div>
+<footer>Scuola Sacra Famiglia · Orzinuovi (BS) — modellino ricavato dalle planimetrie di piano terra, primo e secondo piano. A cura di Andrea Cerioli, Animatore Digitale · <button class="adLink" id="adOpen" type="button">Area docente</button></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -2534,6 +2575,123 @@ function xgMesh(){if(!ok3d||!xt.g)return;if(xg.m&&xg.m.parent)xg.m.parent.remove
   XGS.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s.trim()+'…';b.onclick=()=>{const t=$('xgText'),v=t.value.replace(/\s+$/,'');t.value=(v?v+' ':'')+s;if(t.value.length>XGMAX)t.value=v;xg.text=t.value;xgPaper();t.focus();t.setSelectionRange(t.value.length,t.value.length)};$('xgStart').appendChild(b)});
   $('xgOpen').onclick=xgOpen;$('xgX').onclick=xgClose;$('xgModal').addEventListener('pointerdown',e=>{if(e.target===$('xgModal'))xgClose()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('xgModal').style.display==='flex')xgClose()});xgRender()}
+
+/* ====================================================================================================
+   13. AREA DOCENTE: STAMPA DELLE PERGAMENE DA CONSEGNARE (richiesta di Andrea del 29/11/2026)
+   Pulsante "Area docente" nel pie' di pagina. Nel file NON c'e' nessuna pergamena e nessuna password: il pannello chiede
+   l'elenco allo script del foglio (XGURL, sezione 12) mandando la password nel corpo POST, e lo script la confronta con
+   l'impronta salvata nelle sue proprieta' (menu Pergamene > Imposta la password del pannello docente, nel foglio).
+   Lo script restituisce solo le pergamene "Da consegnare": le segrete non escono mai dal foglio.
+   La password e l'elenco restano in memoria solo finche' il pannello e' aperto: chiudendolo si cancellano, il PDF fatto
+   viene revocato, niente va nel browser (computer condivisi). Dopo 10 password sbagliate in un'ora lo script si blocca.
+   Il PDF e' lo stesso della finestra di stampa nel foglio: pagina A4 disegnata su canvas (carattere Caveat come nella
+   pergamena dello studente) e passata a jsPDF (prLib, sezione del composer) come JPEG a 150 dpi, una pergamena per pagina.
+   Le misure della pagina sono le stesse di PAGINA_STAMPA in sorgenti/pergamene_apps_script.gs: se si cambia una, cambiare
+   anche l'altra.
+   ==================================================================================================== */
+const ad={k:'',rows:[],on:{},cur:-1,all:false,bg:true,busy:false,url:'',name:'',done:[]};
+const AD_W=210,AD_H=297,AD_HAND='"Caveat","Segoe Print","Bradley Hand",cursive',AD_SANS='"Titillium Web",system-ui,sans-serif';
+const AD_ERR={chiave:'Password sbagliata.',bloccato:'Troppe password sbagliate: il pannello è bloccato per un’ora.',nochiave:'La password del pannello non è ancora impostata: nel foglio Google delle pergamene, menu Pergamene > Imposta la password del pannello docente.',azione:'Richiesta non valida.'};
+function adSay(t,w){const m=$('adMsg');m.textContent=t;m.className=w?'w':''}
+// una richiesta allo script; risponde l'oggetto JSON oppure lancia un errore con il messaggio da mostrare
+async function adAsk(o){if(!XGURL)throw new Error('Su questa copia lo script delle pergamene non è collegato.');
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let j=null;
+  try{const r=await fetch(XGURL,{method:'POST',body:JSON.stringify(Object.assign({chiave:ad.k},o)),signal:ac.signal});j=await r.json()}catch(e){}finally{clearTimeout(tm)}
+  if(!j)throw new Error('Il foglio non risponde: controlla la connessione e riprova.');
+  if(!j.ok)throw Object.assign(new Error(AD_ERR[j.err]||'Il foglio ha risposto con un errore.'),{code:j.err});
+  if(!(j.v>=3))throw new Error('Lo script del foglio è ancora alla versione precedente: aggiornalo e pubblica una nuova versione del deployment.');
+  return j}
+// ---------- la pagina A4: misure in millimetri, k = punti del canvas per millimetro ----------
+function adLines(c,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let cur='';par.split(' ').forEach(w=>{
+    const t=cur?cur+' '+w:w;if(c.measureText(t).width<=maxW){cur=t;return}
+    if(cur)out.push(cur);cur=w;
+    while(c.measureText(cur).width>maxW){let n=cur.length-1;while(n>1&&c.measureText(cur.slice(0,n)).width>maxW)n--;out.push(cur.slice(0,n));cur=cur.slice(n)}   // parola piu' larga della riga
+  });out.push(cur)});return out}
+function adCaps(c,t,x,y,sp,mid){t=String(t).toUpperCase();let w=-sp;for(const ch of t)w+=c.measureText(ch).width+sp;let px=mid?x-w/2:x;c.textAlign='left';for(const ch of t){c.fillText(ch,px,y);px+=c.measureText(ch).width+sp}}
+function adRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function adStar(c,x,y,R,r,n){c.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;c[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath()}
+function adYear(p){const m=/(\d{2})\/(\d{4})\s*$/.exec(p.data||''),d=new Date(),y=m?+m[2]:d.getFullYear(),mo=m?+m[1]:d.getMonth()+1;return String(mo<=6?y-1:y)}   // scritta a gennaio: e' ancora il Natale dell'anno prima
+function adDraw(cv,p,k,bg){cv.width=Math.round(AD_W*k);cv.height=Math.round(AD_H*k);
+  const c=cv.getContext('2d'),m=v=>v*k,f=(w,mm,fam)=>{c.font=w+' '+(mm*k)+'px '+fam},x0=26,x1=184,y0=36,y1=256,cx=(x0+x1)/2,L=x0+17,R=x1-17,TW=R-L,ink='#3B2A14';let g,y;
+  c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.textBaseline='alphabetic';
+  // il foglio: color pergamena come sullo schermo, oppure solo il bordo per risparmiare inchiostro
+  if(bg){g=c.createLinearGradient(m(x0),0,m(x1),0);[[0,'#E6CD92'],[.08,'#F6E8C3'],[.5,'#F8EDCD'],[.92,'#F6E8C3'],[1,'#E6CD92']].forEach(s=>g.addColorStop(s[0],s[1]));c.fillStyle=g;c.fillRect(m(x0),m(y0),m(x1-x0),m(y1-y0))}
+  else{c.strokeStyle='#B58A44';c.lineWidth=m(.35);c.strokeRect(m(x0),m(y0),m(x1-x0),m(y1-y0))}
+  // i due bastoni
+  [y0,y1].forEach(yy=>{g=c.createLinearGradient(0,m(yy-4.5),0,m(yy+4.5));g.addColorStop(0,'#C9A45C');g.addColorStop(.35,'#F3DFA8');g.addColorStop(1,'#B58A44');c.fillStyle=g;adRR(c,m(x0-7),m(yy-4.5),m(x1-x0+14),m(9),m(4.5));c.fill();
+    c.fillStyle='#8A6430';[x0-7,x1+7].forEach(xx=>{c.beginPath();c.arc(m(xx),m(yy),m(3.2),0,7);c.fill()})});
+  // intestazione e filetto con la stella
+  c.fillStyle='#7A5A2A';f(600,3.1,AD_SANS);adCaps(c,'Un pensiero in dono · Natale '+adYear(p),m(cx),m(y0+20),m(.55),1);
+  c.strokeStyle='#B58A44';c.lineWidth=m(.3);c.beginPath();c.moveTo(m(cx-27),m(y0+27));c.lineTo(m(cx-5),m(y0+27));c.moveTo(m(cx+5),m(y0+27));c.lineTo(m(cx+27),m(y0+27));c.stroke();
+  c.fillStyle='#B58A44';adStar(c,m(cx),m(y0+27),m(2.7),m(1.05),8);c.fill();
+  // dedica: al massimo due righe, altrimenti il corpo scende
+  c.fillStyle=ink;c.textAlign='left';let s=15,ded;for(;;s-=1){f(700,s,AD_HAND);ded=adLines(c,'Per '+p.nome,m(TW));if(ded.length<=2||s<=9)break}
+  y=y0+33+s;ded.forEach((t,i)=>{if(i)y+=s*1.05;c.fillText(t,m(L),m(y))});
+  if(p.ruolo&&p.ruolo!=='Non indicato'){y+=9;c.fillStyle='#7A5A2A';f(600,3.3,AD_SANS);adCaps(c,p.ruolo,m(L),m(y),m(.3),0)}
+  // il pensiero: il corpo piu' grande che sta nello spazio
+  const top=y+7,bot=y1-48;let b,bl;for(b=11;;b-=.5){f(500,b,AD_HAND);bl=adLines(c,p.testo,m(TW));if(bl.length*b*1.24<=bot-top||b<=5)break}
+  c.fillStyle=ink;c.textAlign='left';y=top+b+Math.max(0,(bot-top-bl.length*b*1.24)/4);bl.forEach(t=>{c.fillText(t,m(L),m(y));y+=b*1.24});
+  // senza firma, e il sigillo blu della scuola
+  c.fillStyle='#6B4E22';f(500,7.5,AD_HAND);c.textAlign='right';c.fillText('Pergamena senza firma',m(R),m(y1-24));
+  const sx=m(x0+30),sy=m(y1-27),sr=m(11);g=c.createRadialGradient(sx-sr*.3,sy-sr*.4,sr*.1,sx,sy,sr);g.addColorStop(0,'#3F72D8');g.addColorStop(.72,'#123E90');g.addColorStop(1,'#123E90');c.fillStyle=g;c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=m(.9);c.beginPath();c.arc(sx,sy,sr-m(1.5),0,7);c.stroke();c.fillStyle='rgba(255,255,255,.93)';adStar(c,sx,sy,m(5.2),m(2.1),8);c.fill();
+  // piede del foglio
+  c.fillStyle='#4A5266';c.textAlign='center';f(600,3.2,AD_SANS);c.fillText('Scuola Sacra Famiglia · Orzinuovi (BS)',m(AD_W/2),m(274));
+  f(400,2.9,AD_SANS);c.fillText('Pensiero anonimo scritto da un’alunna o un alunno allestendo l’albero di Natale nel modellino 3D della scuola.',m(AD_W/2),m(279.5))}
+const adFonts=()=>document.fonts&&document.fonts.load?Promise.all(['700 40px Caveat','500 40px Caveat','600 12px "Titillium Web"','400 12px "Titillium Web"'].map(f=>document.fonts.load(f))).catch(()=>{}):Promise.resolve();
+// ---------- elenco, anteprima, pulsanti ----------
+const adSel=()=>ad.rows.filter(p=>ad.on[p.r]);
+function adDrop(){if(ad.url)URL.revokeObjectURL(ad.url);ad.url='';ad.done=[]}   // l'elenco e' cambiato: il PDF fatto prima non vale piu'
+function adPreview(){const cv=$('adCv'),p=ad.rows[ad.cur];if(!p){cv.width=630;cv.height=891;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,630,891);return}adDraw(cv,p,3,ad.bg)}
+function adList(){const box=$('adList');box.textContent='';
+  if(!ad.rows.length){const e=document.createElement('div');e.className='adEmpty';e.textContent=ad.all?'Nel foglio non ci sono pergamene da consegnare.':'Non ci sono pergamene da consegnare ancora da stampare.';box.appendChild(e);return}
+  ad.rows.forEach((p,i)=>{const d=document.createElement('div'),k=document.createElement('input'),t=document.createElement('div'),h=document.createElement('h4'),r=document.createElement('small'),x=document.createElement('p');
+    d.className='adIt'+(i===ad.cur?' cur':'')+(ad.on[p.r]?'':' off');k.type='checkbox';k.checked=!!ad.on[p.r];k.setAttribute('aria-label','Metti nel PDF la pergamena per '+p.nome);
+    k.onclick=e=>{e.stopPropagation();ad.on[p.r]=k.checked;adDrop();ad.cur=i;adList();adUI()};d.onclick=()=>{ad.cur=i;adList();adPreview()};
+    h.textContent='Per '+p.nome;r.textContent=p.ruolo+' · '+p.data;x.textContent=p.testo;t.append(h,r,x);   // solo textContent: i testi degli studenti non diventano mai HTML
+    if(p.stampata){const em=document.createElement('em');em.textContent='Già stampata il '+p.stampata;t.appendChild(em)}
+    d.append(k,t);box.appendChild(d)})}
+function adUI(){const act=$('adAct'),inn=!!ad.k&&$('adPanel').style.display!=='none',B=(t,fn,pri,dis)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(pri?' primary':'');b.textContent=t;b.disabled=!!dis;b.onclick=fn;act.appendChild(b)};
+  act.textContent='';if(!inn)return;
+  const n=adSel().length,tot=ad.rows.length;$('adCnt').textContent=tot?(tot===1?'1 pergamena':tot+' pergamene')+(ad.all?' da consegnare':' ancora da stampare')+', '+n+(n===1?' scelta':' scelte'):'';
+  if(ad.url){B('Scarica di nuovo',adSave);B('Segna come stampate',adMark,1,ad.busy)}
+  else B(ad.busy?'Preparo il PDF…':'Crea il PDF',adMake,1,ad.busy||!n);
+  B('Aggiorna l’elenco',()=>adLoad(),0,ad.busy);B('Esci',adClose);adPreview()}
+async function adLoad(keep){ad.busy=true;adUI();if(!keep)adSay('Leggo il foglio…');
+  try{const j=await adAsk({azione:'elenco',tutte:ad.all}),rows=Array.isArray(j.lista)?j.lista:[];
+    rows.sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'it',{sensitivity:'base'})||a.r-b.r);   // stesso destinatario: pagine vicine
+    ad.rows=rows;ad.on={};rows.forEach(p=>{ad.on[p.r]=!p.stampata});ad.cur=rows.length?0:-1;adDrop();ad.busy=false;adList();adUI();
+    if(!keep)adSay(rows.length?'Togli il segno alle pergamene che non vuoi stampare, poi crea il PDF.':'');return true}
+  catch(e){ad.busy=false;adUI();adSay(e.message,1);return false}}
+// accesso: la password resta solo nella variabile ad.k; con quella sbagliata si torna al campo
+async function adLogin(ev){ev.preventDefault();if(ad.busy)return;const k=$('adKey').value;if(!k){adSay('Scrivi la password del pannello.',1);$('adKey').focus();return}
+  ad.k=k;$('adGo').disabled=true;adSay('Controllo la password…');ad.busy=true;
+  let j=null,err=null;try{j=await adAsk({azione:'elenco',tutte:false})}catch(e){err=e}ad.busy=false;$('adGo').disabled=false;
+  if(err){ad.k='';if(err.code==='chiave'||err.code==='bloccato')$('adKey').value='';adSay(err.message,1);$('adKey').focus();return}
+  $('adKey').value='';$('adLogin').style.display='none';$('adPanel').style.display='';await adFonts();
+  const rows=(Array.isArray(j.lista)?j.lista:[]).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'it',{sensitivity:'base'})||a.r-b.r);
+  ad.rows=rows;ad.on={};rows.forEach(p=>{ad.on[p.r]=!p.stampata});ad.cur=rows.length?0:-1;adList();adUI();
+  adSay(rows.length?'Togli il segno alle pergamene che non vuoi stampare, poi crea il PDF.':'')}
+function adSave(){const a=document.createElement('a');a.href=ad.url;a.download=ad.name;document.body.appendChild(a);a.click();a.remove()}
+async function adMake(){const Ls=adSel();if(!Ls.length||ad.busy)return;ad.busy=true;adUI();adSay('Preparo il PDF…');
+  try{await prLib()}catch(e){ad.busy=false;adUI();adSay('Per creare il PDF serve la connessione a internet (libreria jsPDF). Riprova.',1);return}
+  await adFonts();const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),cv=document.createElement('canvas');
+  for(let i=0;i<Ls.length;i++){if(i)doc.addPage('a4','portrait');adDraw(cv,Ls[i],150/25.4,ad.bg);doc.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,AD_W,AD_H,undefined,'FAST');adSay('Preparo il PDF: '+(i+1)+' di '+Ls.length);await new Promise(r=>setTimeout(r,0))}
+  const d=new Date();ad.url=URL.createObjectURL(doc.output('blob'));ad.done=Ls.map(p=>({r:p.r,id:p.id}));
+  ad.name='pergamene_da_consegnare_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.pdf';ad.busy=false;adSave();adUI();
+  adSay('PDF pronto: '+(Ls.length===1?'una pergamena, una pagina A4.':Ls.length+' pergamene, una per pagina A4.')+' Dopo averle stampate segnale, così la prossima volta non ricompaiono.')}
+async function adMark(){if(!ad.done.length||ad.busy)return;const n0=ad.done.length;ad.busy=true;adUI();adSay('Segno le pergamene nel foglio…');
+  try{const j=await adAsk({azione:'segna',lista:ad.done}),n=+j.n||0;ad.busy=false;
+    const msg=n===n0?(n===1?'Una pergamena segnata come stampata.':n+' pergamene segnate come stampate.'):'Segnate '+n+' pergamene su '+n0+': le altre nel frattempo sono state spostate o cancellate nel foglio.';
+    if(await adLoad(1))adSay(msg,n!==n0)}
+  catch(e){ad.busy=false;adUI();adSay(e.message,1)}}
+function adOpen(){$('adModal').style.display='flex';$('adLogin').style.display='';$('adPanel').style.display='none';adSay(XGURL?'':'Su questa copia lo script delle pergamene non è collegato.',!XGURL);adUI();$('adKey').focus()}
+// chiudendo si dimentica tutto: password, elenco, PDF
+function adClose(){adDrop();Object.assign(ad,{k:'',rows:[],on:{},cur:-1,busy:false});$('adKey').value='';$('adList').textContent='';$('adModal').style.display='none';$('adOpen').focus()}
+{$('adOpen').onclick=adOpen;$('adX').onclick=adClose;$('adLogin').onsubmit=adLogin;
+  $('adAll').onchange=e=>{ad.all=e.target.checked;adLoad()};$('adBg').onchange=e=>{ad.bg=e.target.checked;adDrop();adUI()};
+  $('adSelAll').onclick=()=>{ad.rows.forEach(p=>{ad.on[p.r]=true});adDrop();adList();adUI()};$('adSelNone').onclick=()=>{ad.rows.forEach(p=>{ad.on[p.r]=false});adDrop();adList();adUI()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('adModal').style.display==='flex')adClose()})}
 
 window.__xm=xm;xm.dbg={view,cam,pr,prMake,prSet,prLay,setStyle,STY,ppl,pp,setMode,xt,xtR,xtSetK,xtPreset,xtShow,xtTick,xg};   // solo per le prove: da console si puo' spostare la slitta lungo il percorso (xm.d, in metri) e la vista (xm.dbg.view)
 
