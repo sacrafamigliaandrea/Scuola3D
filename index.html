@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La scuola in 3D, piano per piano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* IDEA: il plastico della scuola come un sandwich: tetti, secondo piano, primo piano, piano terra.
    Si ruota, si avvicina e si sollevano gli strati per guardare dentro.
@@ -132,6 +132,72 @@ body.pr .side>.np{display:none}
 .pv svg{width:100%;height:auto;display:block}
 .pv[aria-pressed=true]{border-color:var(--blue2);background:var(--paper);box-shadow:0 0 0 2px var(--blue2) inset}
 #pCount{font-weight:700;margin-top:8px}
+/* scheda dell'albero di Natale: compare solo a modalita' Natale accesa. Gruppi richiudibili (details), scelte a pulsanti o a pastiglie di colore */
+#xtCard{display:none}
+body.xmas #xtCard{display:block}
+#xtOpts{margin-top:10px;border-bottom:1px solid var(--line)}
+.xd{border-top:1px solid var(--line)}
+.xd>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:9px 2px;font-size:13px;font-weight:700;color:var(--blue2);text-transform:uppercase;letter-spacing:.05em}
+.xd>summary::-webkit-details-marker{display:none}
+.xd>summary::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+.xd[open]>summary::after{transform:rotate(-135deg)}
+.xd[open]{padding-bottom:10px}
+.xl{font-size:13px;font-weight:700;color:var(--sub);margin:8px 0 4px}
+.xo{display:grid;gap:4px}
+.xo button{min-height:34px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 14px "Titillium Web",system-ui,sans-serif;padding:2px 4px;cursor:pointer}
+.xo button[aria-pressed=true]{border-color:var(--blue2);background:var(--blue);color:#fff}
+.xo.xsw{display:flex;flex-wrap:wrap;gap:9px;padding:3px}
+.xo.xsw button{width:29px;height:29px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid var(--paper);outline:2px solid var(--line)}
+.xo.xsw button[aria-pressed=true]{background:var(--c);border-color:var(--paper);outline:3px solid var(--blue2)}
+.xp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.xp i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 1px;border:1px solid rgba(0,0,0,.3)}
+.xk{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-top:4px}
+#xtPal .pv{padding:3px;color:var(--sub)}
+/* effetti da film sulla figura: bande nere sopra e sotto, conto alla rovescia dell'accensione */
+.fig::before,.fig::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;z-index:2;pointer-events:none;transition:height .5s}
+.fig::before{top:0}
+.fig::after{bottom:0}
+body.xmas .fig.cine::before,body.xmas .fig.cine::after{height:9%}
+body.xmas .fig.cine .hint{z-index:3;color:#E7ECF5}
+body.xmas .fig.cine #tag{z-index:3}
+#xtShow{position:absolute;inset:0;display:none;place-items:center;font:700 min(36vh,230px)/1 "Titillium Web",system-ui,sans-serif;color:#fff;text-shadow:0 0 30px rgba(255,214,130,.95),0 0 90px rgba(255,170,60,.7);pointer-events:none;z-index:3}
+#xtShow.pop{animation:xtPop 1s ease-out both}
+@keyframes xtPop{0%{transform:scale(.4);opacity:0}18%{transform:scale(1.06);opacity:1}72%{opacity:1}100%{transform:scale(1.45);opacity:0}}
+@media(prefers-reduced-motion:reduce){#xtShow.pop{animation:none}.fig::before,.fig::after{transition:none}}
+/* pergamena (sezione 12): blocco nella scheda dell'albero, finestra, foglio con i due rotoli, sigillo */
+.xgb{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.xgh{margin:0 0 6px;font-size:13px;color:var(--blue2);text-transform:uppercase;letter-spacing:.05em}
+#xgOpen{display:flex;gap:8px;align-items:center;justify-content:center}
+#xgOpen svg{width:20px;height:20px}
+#xgModal{position:fixed;inset:0;background:rgba(8,14,30,.78);z-index:30;display:none;align-items:center;justify-content:center;padding:16px}
+.xgm{background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 18px 16px;width:min(920px,96vw);max-height:95vh;overflow:auto;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.xgTop{display:flex;justify-content:space-between;align-items:center}
+.xgTop h2{margin:0;font-size:20px;color:var(--blue2)}
+.xgGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:start}
+.xgGrid.ro{grid-template-columns:minmax(0,560px);justify-content:center}
+@media(max-width:760px){.xgGrid{grid-template-columns:minmax(0,1fr)}}
+.xgRow{display:flex;gap:10px;flex-wrap:wrap}
+.xgRow>label{flex:1 1 170px;margin-top:0}
+.xgRow select{min-height:36px;border-radius:8px}
+#xgText{display:block;width:100%;box-sizing:border-box;min-height:128px;resize:vertical;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px/1.35 "Titillium Web",system-ui,sans-serif;padding:8px}
+#xgText:focus-visible{outline:3px solid var(--dev);outline-offset:2px}
+.xgCnt{float:right;font-weight:400;color:var(--sub);font-size:13px}
+.xgPar{position:relative;padding:15px 0;margin:2px 14px}
+.xgPar::before,.xgPar::after{content:"";position:absolute;left:-12px;right:-12px;height:20px;border-radius:10px;background:linear-gradient(#C9A45C,#F3DFA8 35%,#B58A44);box-shadow:0 2px 5px rgba(0,0,0,.35);z-index:1}
+.xgPar::before{top:0}
+.xgPar::after{bottom:0}
+.xgSheet{position:relative;background:linear-gradient(90deg,#E6CD92,#F6E8C3 8%,#F8EDCD 50%,#F6E8C3 92%,#E6CD92);color:#3B2A14;padding:24px 26px 26px;min-height:250px;box-shadow:inset 0 0 28px rgba(150,105,40,.3);font:500 24px/1.22 "Caveat","Segoe Print","Bradley Hand",cursive}
+.xgTo{margin:0;font-size:32px;font-weight:700;overflow-wrap:anywhere}
+.xgRo{margin:2px 0 12px;font:600 12px "Titillium Web",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7A5A2A}
+.xgBody{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:118px}
+.xgBody.xph{color:#9A8052}
+.xgSign{margin:14px 0 0;text-align:right;font-size:19px;color:#6B4E22}
+.xgSeal{display:none;position:absolute;left:18px;bottom:8px;width:78px;height:78px;border-radius:50%;place-items:center;transform:rotate(-9deg);font:700 10.5px "Titillium Web",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4),inset 0 0 0 4px rgba(255,255,255,.22)}
+.xgSeal.s{display:grid;background:radial-gradient(circle at 35% 30%,#E0B142,#9A6E08 72%)}
+.xgSeal.c{display:grid;background:radial-gradient(circle at 35% 30%,#3F72D8,#123E90 72%)}
+#xgMsg{margin:0;font-size:15px;min-height:1.3em}
+#xgMsg.w{color:var(--warn);font-weight:600}
+.xgm .btn:disabled{opacity:.55;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -145,6 +211,7 @@ body.pr .side>.np{display:none}
     <canvas id="cv" tabindex="0" aria-label="Modellino 3D. Trascina per ruotare, rotellina o pizzico per lo zoom, tasto destro o Maiusc per spostare. Tasti 0, 1, 2, 3: chiudi o guarda dentro un piano."></canvas>
     <div id="tag">Scuola chiusa</div>
     <div id="toast" role="status"></div>
+    <div id="xtShow" aria-hidden="true"></div>
     <form id="edit" autocomplete="off"><input id="editIn" maxlength="40" placeholder="Scrivi il nome del locale" aria-label="Etichetta del locale"><button class="btn primary" style="min-height:38px">OK</button></form>
     <div class="hint" id="hint">Trascina per ruotare · rotellina o pizzico per lo zoom · tasto destro, Maiusc o due dita per spostare · tocca un locale per scrivere la sua etichetta</div>
     <button class="btn" id="xmBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M12 6l-2-2M12 6l2-2M12 18l-2 2M12 18l2 2"/></svg>Natale</button>
@@ -174,6 +241,19 @@ body.pr .side>.np{display:none}
   </section>
 
   <div class="side">
+    <section class="card" id="xtCard" aria-label="Albero di Natale">
+      <h2>Albero di Natale</h2>
+      <p class="note">Al centro del campo da basket c’è un albero da allestire: scegli lo stile, appendi gli addobbi toccando i rami, poi accendilo come in un film. Resta salvato su questo computer.</p>
+      <div class="row" style="margin-top:0"><button class="btn" id="xtGo">Vai all’albero</button><button class="btn primary" id="xtLight">Accendi l’albero</button></div>
+      <div id="xtOpts"></div>
+      <div class="row"><button class="btn primary" id="xtDone">Fatto</button><button class="btn" id="xtClear">Ricomincia</button></div>
+      <div class="xgb">
+        <h3 class="xgh">Un pensiero in dono</h3>
+        <p class="note">Quando l’albero è pronto, scrivi una pergamena per una persona adulta della scuola: un grazie, un ricordo, un augurio. È anonima, e decidi tu se consegnarla o tenerla segreta.</p>
+        <div class="row" style="margin-top:0"><button class="btn" id="xgOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7v11a2 2 0 0 1-4 0v-1h2"/><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10"/><path d="M6 20h11a3 3 0 0 0 3-3"/><path d="M12 9.500h4M12 13h4"/></svg><span id="xgOpenT">Scrivi una pergamena</span></button></div>
+        <p class="note" id="xgState" style="margin:6px 0 0"></p>
+      </div>
+    </section>
     <section class="card" id="prCard" aria-label="Foglio da stampare">
       <h2>Foglio da stampare</h2>
       <p class="note">Inquadra il modellino con i comandi qui sotto (piani, arredi, vista): il riquadro tratteggiato è ciò che finisce sul foglio. Poi colora i locali, aggiungi i cartellini e scarica il PDF.</p>
@@ -234,7 +314,7 @@ body.pr .side>.np{display:none}
       <h2>Vista</h2>
       <div class="row" style="margin-top:0">
         <button class="btn" id="vAll">Scuola</button><button class="btn" id="vCam">Campus</button><button class="btn" id="vTop">Dall’alto</button>
-        <button class="btn" id="vN">Da nord</button><button class="btn" id="vS">Da sud</button>
+        <button class="btn" id="vN">Da nord</button><button class="btn" id="vS">Da sud</button><button class="btn" id="vCh">Chiesa</button>
       </div>
       <div class="row">
         <button class="btn" id="zIn" aria-label="Avvicina">+</button><button class="btn" id="zOut" aria-label="Allontana">−</button>
@@ -262,6 +342,23 @@ body.pr .side>.np{display:none}
   </div>
 </main>
 <div id="prModal" role="dialog" aria-label="Anteprima del foglio"><div class="prm"><canvas id="prCv"></canvas><p class="note" id="prMNote" style="margin:0"></p><div class="row" style="margin-top:0"><button class="btn" id="prMClose">Chiudi</button><button class="btn primary" id="prMPdf">Scarica il PDF</button></div></div></div>
+<div id="xgModal" role="dialog" aria-modal="true" aria-labelledby="xgTitle"><div class="xgm">
+  <div class="xgTop"><h2 id="xgTitle">La tua pergamena</h2><button class="ib2" id="xgX" aria-label="Chiudi la pergamena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="xgGrid" id="xgGrid">
+    <div id="xgEdit">
+      <p class="note">Regala un pensiero a una persona adulta della scuola: un grazie, un ricordo, un augurio. La pergamena è anonima: non c’è scritto chi sei. Alla fine decidi tu se consegnarla o tenerla segreta.</p>
+      <div class="xgRow"><label class="pl">A chi la dedichi?<select id="xgRole"></select></label><label class="pl">Come si chiama?<input id="xgName" maxlength="40" autocomplete="off" placeholder="es. maestra Anna"></label></div>
+      <div class="xl">Se vuoi, parti da qui</div>
+      <div class="xo" id="xgStart" style="grid-template-columns:repeat(3,1fr)"></div>
+      <label class="pl" for="xgText" style="margin-top:10px">Il tuo pensiero <span class="xgCnt" id="xgCnt">0 di 300</span></label>
+      <textarea id="xgText" maxlength="300" rows="5" placeholder="Scrivi qui"></textarea>
+      <p class="note" style="margin:6px 0 0">Non firmarla: niente nome, cognome o classe.</p>
+    </div>
+    <div class="xgPar"><div class="xgSheet"><p class="xgTo" id="xgPTo"></p><p class="xgRo" id="xgPRo"></p><p class="xgBody" id="xgPBody"></p><p class="xgSign">Pergamena senza firma</p><div class="xgSeal" id="xgSeal"></div></div></div>
+  </div>
+  <p id="xgMsg" role="status"></p>
+  <div class="row" id="xgAct" style="margin-top:0"></div>
+</div></div>
 <footer>Scuola Sacra Famiglia · Orzinuovi (BS) — modellino ricavato dalle planimetrie di piano terra, primo e secondo piano. A cura di Andrea Cerioli, Animatore Digitale</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -328,7 +425,7 @@ const TY={
 
 // ---------- PIANO TERRA (PianoTerra.pdf) ----------
 const P0=[
-['cal','Locale caldaia','z',96,68,142,173,{nl:1}],
+['cal','Locale caldaia','z',96,68,136.5,173,{nl:1}],
 ['pas','Passaggio','n',253,133,270,173,{nl:1}],['dep','Deposito attrezzi palestra','s',272,133,323,173,{nl:1}],['sti','Stanza insegnante','u',325,133,349.5,173,{nl:1}],['wcp','WC','s',351.5,133,370,173],
 ['rip1','Aula riposo','i',38,178,81,198,{nl:1}],['wc0','WC','s',83,178,108,196],['spo0','Spogliatoio','s',110,178,139,196],
 ['rip0','Aula riposo','i',38,198,139,232,{rp:1}],
@@ -810,6 +907,8 @@ const cv=$('cv'),fig=$('fig');
 let ok3d=typeof THREE!=='undefined',renderer,scene,camera,dirty=true;
 const SKEY='modellinoScuola.stile.v1',STY={on:true};try{STY.on=localStorage.getItem(SKEY)!=='realistico'}catch(e){}   // stile "Explainer 3D" (predefinito) oppure realistico
 const pr={on:false,tool:'col',cur:0,ev:null,saved:{},keep:null,geo:null};
+const xt={items:[],gifts:[],tool:null,g:null,fx:null,cones:[],om:[],gm:[],lm:[],mats:{},geo:null,hint:'',show:null,flash:0,dk:0,ct:0,cam:0};   // albero di Natale (sezione 11): dichiarato qui perche' domo(), click() e i comandi della camera lo leggono
+const xg={st:'bozza',role:0,name:'',text:'',id:'',sent:0,last:0,warn:'',m:null};   // pergamena (sezione 12): vive solo in memoria, vedi la nota in testa alla sezione
 const pp={cur:0,pose:0};let ppl=[],psel=null;   // modalita' Persone (sezione 10): figura e posa scelte, persone messe, persona selezionata   // modalita' Stampa (sezione 9): dichiarato qui perche' domo() e click() lo leggono
 const cam={T:null,r:150,th:.55,ph:.95},LAY=[],st={gap:0,focus:null,vis:[1,1,1,1],lab:true,fur:true,low:false,spin:false,sel:null,mode:'lab'};
 let HL,baseLab,mkTag,editing=null,ZM=[],LIGHTS=null,MAT=null,XREF={},finish=()=>{};
@@ -1018,7 +1117,7 @@ else{
     tp('asphalt',circ(.5,-54,14.5,40),-.20,6);                                                // anello della rotatoria
     tq('asphalt',10,-61,99.5,-45.5,-.20,6);tq('asphalt',18.5,-45.5,46.5,-33,-.20,6);tq('asphalt',46.5,-45.5,80,-42,-.20,6);tq('asphalt',80,-45.5,99.5,-19.6,-.20,6);   // piazzale del parcheggio
     tq('asphalt',-16,-62,-8,-33,-.20,6);tq('asphalt',-16,-33,46.5,-24.5,-.20,6);              // ramo a ovest dell'aiuola e corsia lungo la facciata
-    tq('porfido',-16,-24.5,46.5,-19.3,-.16,3.2);tq('porfido',-57,-59,-30,-50.6,-.16,3.2);     // marciapiede in porfido davanti alla scuola, sagrato della chiesa
+    tq('porfido',-16,-24.5,46.5,-19.3,-.16,3.2);tq('porfido',-46,-59,-22,-50.6,-.16,3.2);     // marciapiede in porfido davanti alla scuola, sagrato della chiesa
     tq('gravel',-60,-50.6,-43.6,-19.5,-.20,4);tq('gravel',-62,-45,-55,102,-.21,4);tq('gravel',-180,42,-55,49,-.21,4);   // strade bianche a ovest
     // rotatoria: cordolo, prato, alberi, lampione, medaglione e scritta dorata sul lato nord (fotografia)
     cyl(.5,-.2,-54,7.5,.36,0xDDDAD2,48);cyl(.5,.16,-54,7.1,.06,0x6FA050,48);
@@ -1044,16 +1143,112 @@ else{
     for(const [x,z] of [[13.4,-61.8],[15.6,-59.5],[-13.5,-67],[7.4,-67.4],[-9.5,-46],[19,-47],[19,-32.6],[47,-46],[49.4,-62.6],[60.6,-62.6]])bx(B,x,-.2,z,.55,.72,.55,0xD9B21C);   // paracarri gialli
     for(const x of [30,66,90]){cyl(x,-.2,-62.6,.09,8.5,0x8E949C,8);bx(B,x,8.2,-62.2,.3,.16,.9,0x3A4252)}                                                           // lampioni
     for(let z=-108;z<=-63;z+=6.5)T.push([-18,z,1.4,5.4]);for(let z=-106;z<=-84;z+=7)T.push([2.5,z,1.5,5]);                                                          // cipressi del viale
-    T.push([-25,-54,3.4,3.6],[-26,-38,2.6,3],[-22,-29,2.2,2.8],[-50,-36,2.4,3],[-50,-46,2.4,3]);
+    T.push([-23.5,-55.5,3.4,3.6],[-24.2,-37.4,2.6,3],[-22,-29,2.2,2.8],[-50,-36,2.4,3],[-50,-46,2.4,3]);   // i primi due spostati di poco: la chiesa ora sta dove la mette la planimetria
 
     /* ---------- chiesa, piscine, campi da calcio, QdV Arena, Casa Famiglia ----------
-       Dalla foto zenitale: contorno con la precisione di qualche metro. Chiesa: 8,70 x 30,70 m, mattoni e tetto ripido in
-       lamiera verde chiaro (#ABB6A3). Piscine: capannone crema con la fascia blu e il colonnato sul lato nord, due scivoli
+       Dalla foto zenitale: contorno con la precisione di qualche metro. La chiesa ha il suo blocco qui sotto. Piscine: capannone crema con la fascia blu e il colonnato sul lato nord, due scivoli
        (uno diritto e largo, uno a spirale viola). Casa Famiglia e QdV Arena: solo volume esterno. */
-    {const a=-42.5,b=-51,c=-33.5,d=-20.5,mt=0xA8573F,H=6.5;B.box(a,-.3,b,c,H,d,0xBCC4B6,{n:mt,s:mt,t:0xD8D4C8});
-      for(let z=b;z<=d+.01;z+=(d-b)/6){B.box(a-.12,-.3,z-.3,a,H,z+.3,mt);B.box(c,-.3,z-.3,c+.12,H,z+.3,mt)}
-      B.box(-40.2,0,b-.1,-35.8,5.2,b,0xE6DCC6);B.box(-39,0,b-.16,-37,3,b-.1,0x4A3426);B.box(-41.5,-.3,b-1.6,-34.5,.0,b,0xD8D4C8);B.box(-41,-.3,b-1,-35,.18,b,0xD8D4C8);
-      gableZ(a-.4,b-.4,c+.4,d+.4,H,5.2,0xABB6A3,mt)}
+    /* ---------- CHIESA: guscio apribile e interno (richiesta di Andrea del 29/11/2026) ----------
+       FONTE: la ricostruzione di Andrea in ../CampusSacraFamigia3D/index.html (funzioni chiesa, internoChiesa, laMessa),
+       fatta sulle tre foto dell'esterno (8. newfoto/chiesa1-3.png) e, per l'interno, sulla sfera a 360° di Google con le
+       correzioni di Andrea: navata unica, volta a botte con sottarchi dorati, pareti rosso mattone affrescate per intero,
+       sei monofore per lato con vetrate policrome, pavimento di marmo grigio, presbiterio su tre gradini, abside col Cristo
+       a braccia aperte su fondo oro, altare con paramento verde, ambone a levante, Madonna a ponente, banchi su due file.
+       POSIZIONE E LARGHEZZA vengono invece dalla planimetria del piano terra, dove la chiesa e' il riquadro tratteggiato tra
+       il locale caldaia e il passaggio della palestra: larga 10,70 m e addossata alla scuola. La ricostruzione del campus la
+       teneva 3,7 m piu' a ovest e larga 8,70 (misura sulla foto dall'alto): li' finiva sopra il locale caldaia.
+       La planimetria la disegna anche ruotata di circa 6 gradi rispetto alla scuola: qui e' diritta. Lunghezza (30,70) e
+       altezze (gronda 11,00) restano quelle del campus. Con la navata piu' larga i banchi restano di 3,05 m: crescono i lati.
+       COME SI APRE: tetto, cornicioni e volta stanno nello strato dei tetti (LAY[3]), quindi si sollevano e si nascondono con
+       quelli della scuola. A tetto tolto i muri sono alti 11 m e nasconderebbero tutto: XREF.chTick spegne a ogni
+       fotogramma le pareti che danno le spalle alla camera (casa di bambola), cosi' si vede sempre dentro.
+       Il pavimento e' "calpestabile" (userData.walk) e i banchi sono sedute (XREF.seats) per la modalita' Persone. */
+    {const X0=-38.6,X1=-27.9,ZF=-49.15,ZR=-18.45,CX=(X0+X1)/2,W=X1-X0,H=11,ALT=1.7,F=.42,WF=12.4,PF=1.2,t=.36;
+      const xi0=X0+t,xi1=X1-t,zi0=ZF+PF,zi1=ZR-t,ZP=zi1-4.6,P=F+.6,fl=CX-WF/2,fr=CX+WF/2,WP=2.3,HP=3.35,RA=4.9,YA=5.6;
+      const mt=0xB5602F,red=0x8E3B34,pan=0x8E948A,trav=0xDED4C0,marb=0xB7B9B6,crema=0xEFE3C6,corn=0x565049,pietra=0x9E9E97,legno=0x5A3B27,zoc=0xD6D2C8,stone=0xC6C0B2,gold=0xC9A24E,green=0x3E7A50,wood=0xB98A52,iron=0x3A3632;
+      const cvs=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=maxA;return tx};
+      // sagoma a tutto sesto: nel canvas ritaglia il disegno, cosi' il pannello (con alphaTest) esce arcuato senza geometrie apposta
+      const archClip=(q,w,h)=>{q.beginPath();q.moveTo(0,h);q.lineTo(0,w/2);q.arc(w/2,w/2,w/2,Math.PI,0);q.lineTo(w,h);q.closePath();q.clip()};
+      const plane=(par,tx,w,h,x,y,z,ry,glow)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),glow?new THREE.MeshBasicMaterial({map:tx,alphaTest:.5,toneMapped:false}):STD({map:tx,alphaTest:.5,roughness:.92}));m.position.set(x,y,z);m.rotation.y=ry;par.add(m);return m};
+      const arch=(cx,y0,w,h,z)=>{const r=w/2,p=[[cx-r,y0,z],[cx+r,y0,z]];for(let i=0;i<=16;i++){const a=Math.PI*i/16;p.push([cx+Math.cos(a)*r,y0+h-r+Math.sin(a)*r,z])}return p};
+      const tess=(q,w,h,a0,a1)=>{for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=8){q.fillStyle='rgba(255,236,180,'+(a0+rnd()*a1).toFixed(2)+')';q.fillRect(x,y,7,7)}};
+      const figura=(q,cx,cy,hh,ww,manto,veste,inc,aur)=>{q.fillStyle=aur;q.beginPath();q.arc(cx,cy-hh*.46,ww*.52,0,7);q.fill();
+        q.fillStyle=veste;q.beginPath();q.moveTo(cx-ww*.34,cy+hh*.5);q.lineTo(cx-ww*.2,cy-hh*.3);q.lineTo(cx+ww*.2,cy-hh*.3);q.lineTo(cx+ww*.34,cy+hh*.5);q.closePath();q.fill();
+        q.fillStyle=manto;q.beginPath();q.moveTo(cx-ww*.46,cy+hh*.5);q.lineTo(cx-ww*.3,cy-hh*.34);q.lineTo(cx-ww*.02,cy-hh*.3);q.lineTo(cx-ww*.06,cy+hh*.5);q.closePath();q.fill();
+        q.fillStyle=inc;q.beginPath();q.arc(cx,cy-hh*.4,ww*.2,0,7);q.fill()};
+      const TX={
+        // pareti affrescate: fondo rosso mattone, riquadri con cornice d'ocra e figure con l'aureola
+        fresco:cvs(2048,420,(q,w,h)=>{q.fillStyle='#8E3B34';q.fillRect(0,0,w,h);const T=['#C9A24E','#3E6FA8','#7A8A54','#D8CDA8','#A8724A','#5E4A7A'],n=16;
+          for(let k=0;k<n;k++){const x=6+k*(w/n),pw=w/n-12;q.fillStyle='rgba(232,220,190,.13)';q.fillRect(x,h*.1,pw,h*.78);q.strokeStyle='#C9A24E';q.lineWidth=3;q.strokeRect(x,h*.1,pw,h*.78);
+            const nf=1+Math.floor(rnd()*2);for(let f=0;f<nf;f++){const fx=x+pw*(.5+(f-(nf-1)/2)*.42),hh=h*(.4+rnd()*.16),y=h*.86-hh;
+              q.fillStyle=pick(T);q.fillRect(fx-pw*.1,y+hh*.24,pw*.2,hh*.76);q.fillStyle='#E0BB92';q.beginPath();q.arc(fx,y+hh*.14,hh*.115,0,7);q.fill();
+              q.strokeStyle='rgba(255,238,180,.75)';q.lineWidth=2.4;q.beginPath();q.arc(fx,y+hh*.14,hh*.18,0,7);q.stroke()}}
+          q.fillStyle='#C9A24E';q.fillRect(0,0,w,5);q.fillRect(0,h-7,w,7)}),
+        // vetrata policroma: tessere irregolari con la piombatura scura
+        vetro:cvs(64,250,(q,w,h)=>{archClip(q,w,h);q.fillStyle='#1A1712';q.fillRect(0,0,w,h);const T=['#2E5FA8','#3E8ABF','#2E7A54','#C9A22E','#B8563E','#7A4A9E','#D8CDA8','#1F4470'];
+          for(let y=2;y<h-2;y+=10)for(let x=2;x<w-2;x+=10){q.fillStyle=pick(T);q.fillRect(x,y,8-Math.floor(rnd()*2),8-Math.floor(rnd()*2))}}),
+        // abside: Cristo a braccia aperte su fondo oro
+        abside:cvs(252,336,(q,w,h)=>{archClip(q,w,h);const gr=q.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#C9A24E');gr.addColorStop(1,'#A87E33');q.fillStyle=gr;q.fillRect(0,0,w,h);tess(q,w,h,.05,.16);
+          q.fillStyle='#3E6FA8';q.fillRect(94,150,64,150);q.fillRect(38,152,176,20);q.fillStyle='#E0BB92';q.beginPath();q.arc(126,126,26,0,7);q.fill();q.beginPath();q.arc(44,166,11,0,7);q.fill();q.beginPath();q.arc(208,166,11,0,7);q.fill();
+          q.strokeStyle='rgba(255,244,200,.85)';q.lineWidth=5;q.beginPath();q.arc(126,126,38,0,7);q.stroke()}),
+        // mosaico della facciata (1963): tre figure su fondo oro, la Sacra Famiglia
+        mosaico:cvs(128,448,(q,w,h)=>{archClip(q,w,h);const gr=q.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#E2C063');gr.addColorStop(1,'#C79E38');q.fillStyle=gr;q.fillRect(0,0,w,h);tess(q,w,h,.08,.22);
+          figura(q,64,200,290,74,'#8C2F3A','#B23C46','#E0BB92','rgba(255,238,180,.85)');figura(q,40,282,222,62,'#2E5B3C','#C77A6A','#E5C49C','rgba(240,170,150,.75)');figura(q,90,288,210,60,'#8A6A2E','#C9A24E','#E0BB92','rgba(255,240,190,.75)')}),
+        scritta:cvs(512,68,(q,w,h)=>{q.fillStyle='#A5A49C';q.fillRect(0,0,w,h);q.fillStyle='#5E5C55';q.textAlign='center';q.font='bold 23px Arial,sans-serif';q.fillText('1963',w/2,26);q.font='bold 17px Arial,sans-serif';q.fillText('I CENTENARIO DELLA CONGREGAZIONE',w/2,52)})};
+      const G4={n:new THREE.Group(),s:new THREE.Group(),w:new THREE.Group(),e:new THREE.Group()},BN=new Batch(),BS=new Batch(),BW=new Batch(),BE=new Batch(),CF=new Batch(),CU=new Batch(),CR=new Batch();
+      // ---- facciata a nord: lastra di travertino piu' larga della navata, grande arco cieco di mattoni, portale, edicola del mosaico, quattro finestre alte
+      BN.box(fl,-.3,ZF,CX-WP/2,H,zi0,trav,{s:red});BN.box(CX+WP/2,-.3,ZF,fr,H,zi0,trav,{s:red});BN.box(CX-WP/2,F+HP,ZF,CX+WP/2,H,zi0,trav,{s:red});BN.box(CX-WP/2,-.3,ZF,CX+WP/2,F,zi0,stone);
+      BN.face(arch(CX,0,2*RA,YA+RA,ZF-.04),[0,0,-1],mt);
+      for(const e of [-1,1]){BN.box(CX+e*(WF/2-1),-.3,ZF-.13,CX+e*WF/2,H+.1,zi0+.13,marb);                                        // lesene d'angolo in marmo grigio
+        BN.box(CX+e*(WP/2+.3),0,ZF-.1,CX+e*(WF/2-1),.95,ZF,zoc);                                                                // zoccolo chiaro
+        BN.box(CX+e*WP/2,F,ZF-.2,CX+e*(WP/2+.28),F+HP+.26,ZF+.02,pietra);                                                       // stipiti
+        BN.box(CX+e*.01,F,ZF-.13,CX+e*WP/2,F+HP,ZF-.05,legno);for(let i=0;i<6;i++)BN.box(CX+e*.06,F+.28+i*.53,ZF-.16,CX+e*(WP/2-.05),F+.315+i*.53,ZF-.13,0x462E1D);   // ante a specchiature orizzontali
+        for(const px of [2,3.25]){const x=CX+e*px;BN.face(arch(x,1.94,1.1,4.62,ZF-.1),[0,0,-1],crema);BN.face(arch(x,2.05,.66,4.4,ZF-.14),[0,0,-1],0x93A0A6);
+          for(let i=1;i<5;i++)BN.box(x-.33,2.05+i*.81,ZF-.17,x+.33,2.1+i*.81,ZF-.14,crema)}}
+      BN.box(CX-WP/2-.28,F+HP,ZF-.2,CX+WP/2+.28,F+HP+.26,ZF+.02,pietra);BN.box(CX-1.375,3.66,ZF-.16,CX+1.375,4.05,ZF-.04,pietra);     // architrave, fascia della scritta
+      BN.face(arch(CX,4.05,2.2,4.85,ZF-.13),[0,0,-1],0xA8522C);BN.face(arch(CX,4.05,1.5,4.5,ZF-.16),[0,0,-1],pietra);
+      plane(G4.n,TX.mosaico,1.18,4.13,CX,4.07+4.13/2,ZF-.19,Math.PI);plane(G4.n,TX.scritta,2.55,.34,CX,3.855,ZF-.165,Math.PI);
+      {const ay=H+ALT+.9;BN.face([[fl,H,ZF],[fr,H,ZF],[CX,ay,ZF]],[0,0,-1],trav);BN.face([[fl,H,zi0],[fr,H,zi0],[CX,ay,zi0]],[0,0,1],trav);                                  // timpano di travertino
+        for(const e of [-1,1]){const ex=CX+e*(WF/2+.25),nx=e*(ALT+.9),ny=WF/2,l=Math.hypot(nx,ny);BN.face([[ex,H-.1,ZF-.22],[ex,H-.1,zi0+.22],[CX,ay+.14,zi0+.22],[CX,ay+.14,ZF-.22]],[nx/l,ny/l,0],corn)}
+        BN.box(fl-.25,H-.19,ZF-.22,fr+.25,H+.11,zi0+.22,corn);BN.box(CX-.045,ay,ZF+.3,CX+.045,ay+1.5,ZF+.39,iron);BN.box(CX-.31,ay+.95,ZF+.3,CX+.31,ay+1.04,ZF+.39,iron)}   // cornice di gronda, croce di ferro
+      // ---- fianchi: pannelli verde-grigio fra lesene di mattoni fuori; dentro zoccolo scuro, affreschi e sei monofore per lato
+      for(const [Bt,Gw,xa,xb,e] of [[BW,G4.w,X0,xi0,-1],[BE,G4.e,xi1,X1,1]]){const o={};o[e<0?'e':'w']=red;Bt.box(xa,-.3,zi0,xb,H,ZR,mt,o);
+        const xo=e<0?X0:X1,xin=e<0?xi0:xi1,z0=zi0+.9,z1=ZR-.9,ps=(z1-z0)/5,ry=e<0?Math.PI/2:-Math.PI/2;
+        for(let i=0;i<5;i++){const zc=z0+ps*(i+.5);Bt.box(xo,1.1,zc-ps/2+.45,xo+e*.1,H-2,zc+ps/2-.45,pan)}
+        Bt.box(xo,0,zi0,xo+e*.13,1.1,ZR,zoc);for(let i=1;i<5;i++)Bt.box(xo+e*.14,0,z0+ps*i-.52,xo+e*.29,H-.2,z0+ps*i-.37,corn);                                                // zoccolo, pluviali
+        Bt.box(xin,F,zi0,xin-e*.05,F+1.04,zi1,0x6E3A30);
+        plane(Gw,TX.fresco,zi1-zi0-.2,5.3,xin-e*.03,F+1.04+2.65,(zi0+zi1)/2,ry);
+        for(let i=0;i<6;i++){const pz=zi0+3.9+i*4.25;plane(Gw,TX.vetro,.86,3.35,xin-e*.1,F+2.84+3.35/2,pz,ry,true);Bt.box(xin,F+2.7,pz-.6,xin-e*.12,F+2.84,pz+.6,0xE2DDD0)}}
+      // ---- testata sud con l'abside
+      BS.box(X0,-.3,zi1,X1,H,ZR,mt,{n:red});plane(G4.s,TX.abside,4.2,5.6,CX,F+.99+2.8,zi1-.06,Math.PI);BS.box(CX-2.45,F+6.61,zi1-.16,CX+2.45,F+6.77,zi1,0xE2DDD0);
+      // ---- pavimento di marmo grigio, presbiterio rialzato su tre gradini
+      CF.box(xi0,-.3,zi0,xi1,F,zi1,0xC2C0BA,{only:'t'});CF.box(xi0,F,ZP,xi1,P,zi1,stone);CF.box(xi0+.6,F,ZP-.42,xi1-.6,F+.4,ZP,stone);CF.box(xi0+.6,F,ZP-.84,xi1-.6,F+.2,ZP-.42,stone);
+      // ---- banchi (due file, corridoio centrale), altare, ambone, Madonna
+      XREF.seats=[];const LB=3.05;
+      for(let i=0;i<15;i++){const bz=ZP-1.9-i*1.3;if(bz<zi0+1.6)break;
+        for(const px of [CX-1.05-LB/2,CX+1.05+LB/2]){bx(CU,px,F+.385,bz,LB,.07,.42,wood);bx(CU,px,F+.44,bz-.2,LB,.44,.05,wood);bx(CU,px,F+.21,bz-.34,LB,.06,.2,wood);
+          for(const q of [-1,1])bx(CU,px+q*(LB/2-.1),F,bz,.07,.46,.5,wood);for(let k=0;k<4;k++)XREF.seats.push([px-.93+k*.62,F,bz,0,1,.46])}}   // quattro posti per banco, rivolti all'altare
+      {const za=zi1-3,mx=xi0+1.2,mz=ZP+.6;bx(CU,CX,P,za,.9,.62,.7,stone);bx(CU,CX,P+.31,za,1.7,.62,.8,green);bx(CU,CX,P+.91,za,1.9,.1,.95,0xE8E4DA);                              // altare: base, paramento verde, mensa
+        bx(CU,xi1-1.5,P,ZP+.9,.7,.86,.62,stone);bx(CU,xi1-1.5,P+.86,ZP+.9,.62,.6,.52,green);bx(CU,mx,P,mz,.52,.34,.52,stone);                                                    // ambone a levante, pilastrino a ponente
+        const fur=new THREE.Group(),sm=(geo,col,y)=>{const m=new THREE.Mesh(geo,STD({color:col}));m.position.set(mx,y,mz);fur.add(m)};
+        sm(new THREE.CylinderGeometry(.13,.2,.86,10),0xE8E6E0,P+.77);sm(new THREE.SphereGeometry(.115,10,8),0xE4C3A0,P+1.29);sm(new THREE.SphereGeometry(.125,10,7,0,6.3,0,1.8),0x5E86C0,P+1.3);   // statua della Madonna col velo azzurro
+        fur.add(CU.mesh(mC));g.add(fur);XREF.chFur=fur}
+      // ---- tetto, cornicioni, timpani della navata e volta: nello strato dei tetti
+      {const ex0=X0-.35,ex1=X1+.35,rz0=zi0-.1,rz1=ZR+.25,ry=H+ALT,Rv=(xi1-xi0)/2,yv=F+6.34,NS=20,p=(a,r,z)=>[CX+Math.cos(a)*r,yv+Math.sin(a)*r,z];
+        CR.poly([[ex0,H,rz0],[ex0,H,rz1],[CX,ry,rz1],[CX,ry,rz0]],0xA6B0A2);CR.poly([[ex1,H,rz1],[ex1,H,rz0],[CX,ry,rz0],[CX,ry,rz1]],0xA6B0A2);CR.box(CX-.13,ry-.07,rz0,CX+.13,ry+.13,rz1,0x8E988B);
+        for(const e of [-1,1])CR.box(CX+e*(W/2-.13),H-.15,rz0,CX+e*(W/2+.33),H+.27,rz1,corn);
+        CR.face([[X0,H,ZR],[X1,H,ZR],[CX,ry,ZR]],[0,0,1],mt);CR.face([[X0,H,zi0],[X1,H,zi0],[CX,ry,zi0]],[0,0,-1],mt);
+        for(let i=0;i<NS;i++){const a=Math.PI*i/NS,b=Math.PI*(i+1)/NS;CR.poly([p(a,Rv,zi0),p(b,Rv,zi0),p(b,Rv,zi1),p(a,Rv,zi1)],0xD8D2BE);
+          for(let k=0;k<=6;k++){const zz=zi0+.6+k*(zi1-zi0-1.2)/6;CR.poly([p(a,Rv-.06,zz-.13),p(b,Rv-.06,zz-.13),p(b,Rv-.06,zz+.13),p(a,Rv-.06,zz+.13)],gold)}}
+        const rm=CR.mesh(mD);rm.userData.role='roof';rm.userData.L=LAY[3];LAY[3].g.add(rm)}
+      // ---- gradinata e corrimano (restano sempre), poi le quattro pareti come gruppi separati
+      B.box(fl+.6,-.3,ZF-.3,fr-.6,F,ZF,0xC2BDB2);for(let i=1;i<4;i++)B.box(fl+.6,-.3,ZF-.3-i*.36,fr-.6,F-i*.14,ZF-.3-(i-1)*.36,0xC2BDB2);
+      for(const e of [-1,1]){const x=CX+e*(WF/2-1.6);for(const zz of [ZF-.4,ZF-1.4])bx(B,x,0,zz,.06,1.05,.06,iron);B.box(x-.03,1.02,ZF-1.4,x+.03,1.08,ZF-.4,iron)}
+      G4.n.add(BN.mesh(mC));G4.s.add(BS.mesh(mC));G4.w.add(BW.mesh(mC));G4.e.add(BE.mesh(mC));for(const k in G4)g.add(G4[k]);
+      const fm=CF.mesh(STD({vertexColors:true,roughness:.3,envMapIntensity:.8}));fm.userData.walk=true;g.add(fm);
+      const WL=[[G4.n,0,-1],[G4.s,0,1],[G4.w,-1,0],[G4.e,1,0]],cz=(ZF+ZR)/2;
+      XREF.chTick=()=>{const open=!LAY[3].g.visible||LAY[3].off>1.5,dx=camera.position.x-CX,dy=camera.position.y-5,dz=camera.position.z-cz,l=Math.hypot(dx,dy,dz)||1;
+        for(const q of WL)q[0].visible=!open||(q[1]*dx+q[2]*dz)/l<.2}}
     tq('deck',45,-18,101,52,-.14,2.4);
     B.box(50,-.3,-40.5,80,5.6,-19,0xE9DBA8,{t:0xF4F6F7});B.box(49.9,4.9,-40.6,80.1,5.6,-18.9,0x2F5FA8,{t:0xF4F6F7});for(let x=54;x<80;x+=4)B.box(x-.08,5.6,-40.5,x+.08,5.72,-19,0xB8C2CA);
     for(let x=47;x<=79.01;x+=5.33)bx(B,x,-.2,-43.4,.55,5.1,.55,0xE9DBA8);B.box(46.7,4.9,-43.7,79.3,5.5,-43.1,0xE9DBA8);
@@ -1114,8 +1309,8 @@ else{
     // centro piscine, parte fuori dalla sagoma della scuola: solo volume
     R(1008,173,1147,395,-.3,4.2,0xD5DDE3,{t:0xC3CCD4});R(1015,396,1151,468,-.14,-.1,0xDAD7CF);
     g.add(B.mesh(mC));g.add(DS.mesh(mD));XREF.roofB=RT.mesh(mRoof);g.add(XREF.roofB);for(const k in TQ)g.add(TQ[k].mesh(mT[k]));baseLab=new THREE.Group();XREF.base=g;
-    for(const [t,x,y,z,s] of [['Campo da basket',14,1.2,7.5,2],['Campo da volley',wx(0,720),1.2,wz(0,610),1.8],['Giardino dell’infanzia',wx(0,365),2.2,wz(0,440),1.8],['Pensilina',wx(0,482),4.2,wz(0,460),1.5],
-      ['Chiesa',-38,14.5,-36,6],['Parcheggio',70,3,-48,6],['Parcheggio nuovo',55,3,-77.5,6],['Piscine Andreana',72,10,8,7],['Campi da calcio',-2,10,150,10],['Campetto',22,3,62,5],['QdV Arena',-19,10,61,6],['Casa Famiglia',-134,10,75,7]]){const sp=labelSprite(t,s);sp.material.depthTest=true;sp.position.set(x,y,z);baseLab.add(sp)}   // i nomi dei cortili non devono trasparire dai muri
+    for(const [t,x,y,z,s] of [['Campo da basket',14,1.2,12.6,2],['Campo da volley',wx(0,720),1.2,wz(0,610),1.8],['Giardino dell’infanzia',wx(0,365),2.2,wz(0,440),1.8],['Pensilina',wx(0,482),4.2,wz(0,460),1.5],
+      ['Chiesa',-33.25,17,-34,6],['Parcheggio',70,3,-48,6],['Parcheggio nuovo',55,3,-77.5,6],['Piscine Andreana',72,10,8,7],['Campi da calcio',-2,10,150,10],['Campetto',22,3,62,5],['QdV Arena',-19,10,61,6],['Casa Famiglia',-134,10,75,7]]){const sp=labelSprite(t,s);sp.material.depthTest=true;sp.position.set(x,y,z);baseLab.add(sp)}   // i nomi dei cortili non devono trasparire dai muri
     g.add(baseLab);scene.add(g)}
 
   HL=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xF2C230,transparent:true,opacity:.42,depthWrite:false}));HL.rotation.x=-Math.PI/2;HL.visible=false;
@@ -1187,7 +1382,8 @@ else{
     if(st.spin){cam.th+=dt*.12;dirty=true}
     if(haloTick(now))dirty=true;
     if(xm.on&&xmTick(dt,now))dirty=true;
-    if(dirty){dirty=false;if(xm.on&&xm.mode==='regia')xmCam(dt);else place();renderer.render(scene,camera);posEdit()}
+    if(xm.on&&xtTick(dt,now))dirty=true;
+    if(dirty){dirty=false;if(xm.on&&xm.mode==='regia')xmCam(dt);else place();XREF.chTick();renderer.render(scene,camera);posEdit()}
     requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
 }
@@ -1204,11 +1400,11 @@ function apply(){
   if(!ok3d)return;
   LAY.forEach((L,i)=>{L.park=st.focus!==null&&i>st.focus;L.tgt=i*st.gap*GAP+(L.park?LIFT:0);L.g.visible=!!st.vis[i]&&!(L.park&&Math.abs(L.tgt-L.off)<.4);
     if(i<3){for(const m of L.mFull)m.visible=!st.low;for(const m of L.mGl)m.visible=!st.low;for(const m of L.mSh)m.visible=!st.low;for(const m of L.mLamp)m.visible=!st.low&&(xm.on||dz[m.userData.zn].on);   // le plafoniere si vedono solo accese
-      for(const m of L.mLow)m.visible=st.low;for(const m of L.mFur)m.visible=st.fur;
+      for(const m of L.mLow)m.visible=st.low;for(const m of L.mFur)m.visible=st.fur;if(XREF.chFur)XREF.chFur.visible=st.fur;
       // i nomi si leggono solo sul piano scoperto: tutto cio' che sta sopra e' sollevato di almeno 6 m o nascosto
       let exposed=!L.park;for(let j=i+1;j<4;j++)if(st.vis[j]&&(j*st.gap*GAP+(st.focus!==null&&j>st.focus?LIFT:0))-L.tgt<6)exposed=false;
-      const reg=xm.on&&xm.mode==='regia';L.lab.visible=st.lab&&exposed&&st.mode==='veri'&&!reg;L.my.visible=st.lab&&exposed&&st.mode!=='veri'&&!reg}});
-  baseLab.visible=st.lab&&!(xm.on&&xm.mode==='regia');
+      const reg=xm.on&&(xm.mode==='regia'||xt.bars);L.lab.visible=st.lab&&exposed&&st.mode==='veri'&&!reg;L.my.visible=st.lab&&exposed&&st.mode!=='veri'&&!reg}});
+  baseLab.visible=st.lab&&!(xm.on&&(xm.mode==='regia'||xt.bars));   // in regia e con le bande da film (sezione 11) niente scritte sulla scena
   document.querySelectorAll('.lay').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('on',st.focus===i);el.classList.toggle('off',!st.vis[i]);
     const e=el.querySelector('.ib');e.innerHTML=st.vis[i]?ICO.eye:ICO.off;e.setAttribute('aria-pressed',String(!st.vis[i]));e.setAttribute('aria-label',(st.vis[i]?'Nascondi: ':'Mostra: ')+FLOOR[i]);
     const b=el.querySelector('.btn');if(b){b.setAttribute('aria-pressed',String(st.focus===i));b.textContent=st.focus===i?'Richiudi':'Guarda dentro'}});
@@ -1228,6 +1424,8 @@ $('oLab').onchange=e=>{st.lab=e.target.checked;apply()};$('oFur').onchange=e=>{s
 const view=(th,ph,r,x,z)=>{if(!ok3d)return;cam.T.x=x===undefined?2:x;cam.T.z=z===undefined?5:z;cam.th=th;cam.ph=ph;cam.r=r;redraw()};
 $('vCam').onclick=()=>view(.45,.9,430,-18,35);
 $('vAll').onclick=()=>view(.55,.95,150);$('vTop').onclick=()=>view(0,.04,165);$('vN').onclick=()=>view(Math.PI,1.1,130);$('vS').onclick=()=>view(0,1.1,130);
+// la chiesa si guarda dentro togliendo i tetti: il pulsante li nasconde e porta la camera sopra la navata
+$('vCh').onclick=()=>{if(!ok3d)return;st.vis[3]=0;apply();view(Math.PI+.55,.8,50,-33.25,-33)};   // da nord-ovest: a sud c'e' la scuola, a est gli alberi del prato
 $('spin').onclick=e=>{st.spin=!st.spin;e.target.setAttribute('aria-pressed',String(st.spin));redraw()};
 // stile del modellino: Explainer 3D (predefinito) o realistico; la scelta resta salvata su questo computer
 const styUI=()=>{$('sExp').setAttribute('aria-pressed',String(STY.on));$('sReal').setAttribute('aria-pressed',String(!STY.on))};
@@ -1284,6 +1482,7 @@ if(ok3d){const sel=$('go');
   sel.addEventListener('change',()=>{const [f,id]=sel.value.split(':');const r=LAY[+f]&&LAY[+f].rooms.find(q=>q.id===id);if(r)goTo(r)})}
 function click(e){
   if(xm.on&&xm.mode==='regia')return;
+  if(xm.on&&xt.tool){xtClick(e);return}
   if(st.mode==='pop'&&!pr.on){popClick(e);return}
   const r=cv.getBoundingClientRect(),m=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),rc=new THREE.Raycaster();
   scene.updateMatrixWorld(true);rc.setFromCamera(m,camera);
@@ -1300,9 +1499,9 @@ function click(e){
 // ---------- puntatore e camera ----------
 if(ok3d){
   const ptrs=new Map();let moved=false,start=null,pinch=null;
-  const rot=(dx,dy)=>{cam.th-=dx*.006;cam.ph-=dy*.006;redraw()};
-  const pan=(dx,dy)=>{const k=cam.r*.0016,c=Math.cos(cam.th),s=Math.sin(cam.th);cam.T.x-=(c*dx+s*dy)*k;cam.T.z-=(-s*dx+c*dy)*k;redraw()};
-  const zoom=f=>{cam.r*=f;redraw()};
+  const rot=(dx,dy)=>{if(xt.cam)xtCamSet(0);cam.th-=dx*.006;cam.ph-=dy*.006;redraw()};
+  const pan=(dx,dy)=>{if(xt.cam)xtCamSet(0);const k=cam.r*.0016,c=Math.cos(cam.th),s=Math.sin(cam.th);cam.T.x-=(c*dx+s*dy)*k;cam.T.z-=(-s*dx+c*dy)*k;redraw()};
+  const zoom=f=>{if(xt.cam)xtCamSet(0);cam.r*=f;redraw()};   // un gesto dell'utente ferma la camera che si muove da sola (sezione 11)
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===1){moved=false;start={x:e.clientX,y:e.clientY,btn:e.button,shift:e.shiftKey}}else{moved=true;pinch=null}});
   cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;
@@ -1350,6 +1549,7 @@ function domo(){if(!ok3d)return;const X=xm.on,N=(dom.night&&!pr.on)||X,E=STY.on&
   renderer.toneMappingExposure=E?.78:.74;if(XREF.clouds)XREF.clouds.visible=E;
   fig.style.background=X?'linear-gradient(#141E44 0%,#2B3A72 38%,#7A5C8E 68%,#E0906A 90%,#F4BE8C 100%)':N?'linear-gradient(#070C20,#101B3E)':E?'linear-gradient(#78AEEA 0%,#A8CEF3 55%,#D8EBFA 100%)':'linear-gradient(#8DB6E6 0%,#C9DDF1 55%,#EAF1F7 100%)';
   if(pr.on&&!pr.ev.sky)fig.style.background='#FFFFFF';   // Stampa: sfondo bianco, come sul foglio
+  if(X)xtAmb();   // Natale: luci e cielo tra tramonto e notte fonda, secondo gli effetti dell'albero (sezione 11)
   ZM.forEach((M,i)=>{const z=dz[i],q=X?{on:true,t:z.t,tr:z.tr}:z,k=q.on?(X?[4.4,3.8,2.9]:N?[9,7.8,5.8]:[1.3,1.24,1.1]):[1,1,1];   // in spazio lineare, prima del tono ACES
     M.c.color.setRGB(k[0],k[1],k[2]);for(const t in M.t)M.t[t].color.setRGB(k[0],k[1],k[2]);
     if(N){sc(M.g.color,q.on?0xFFE2A0:0x1B2A44);sc(M.g.emissive,q.on?(X?0xC98A2A:0xFFC860):0x000000);M.g.opacity=q.on?(X?.5:.92):.6}else{sc(M.g.color,E?0xC4E7FA:0x9CCBEA);M.g.emissive.set(0x000000);M.g.opacity=E?(st.focus!==null?.2:.5):.34}   // Explainer: vetri pieni a scuola chiusa, quasi trasparenti quando si guarda dentro un piano (altrimenti gli arredi dietro le vetrate spariscono)
@@ -1482,7 +1682,7 @@ function xmBuild(){xm.built=true;const lam=c=>new THREE.MeshStandardMaterial({ro
   const put=(par,geo,mat,x,y,z,rx,ry,rz)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(rx)m.rotation.x=rx;if(ry)m.rotation.y=ry;if(rz)m.rotation.z=rz;par.add(m);return m};
   const BX=(w,h,d)=>new THREE.BoxGeometry(w,h,d),SP=(r,a,b)=>new THREE.SphereGeometry(r,a||12,b||8),CY=(a,b,h,n)=>new THREE.CylinderGeometry(a,b,h,n||10),CO=(r,h,n)=>new THREE.ConeGeometry(r,h,n||10);
   const C8={red:lam(0xA1121B),gold:lam(0xC9A227),white:lam(0xF7F5F0),skin:lam(0xF1C7A8),black:lam(0x1E1E22),brown:lam(0x8B5E3C),tan:lam(0xD8C39A),green:lam(0x1F6B3A),sack:lam(0x7A5230),wood:lam(0x7A5230),straw:lam(0xD9B55A),grey:lam(0x8E949C)};
-  const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,244,214,1)');gr.addColorStop(.25,'rgba(255,214,130,.55)');gr.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+  const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,244,214,1)');gr.addColorStop(.25,'rgba(255,214,130,.55)');gr.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();xm.glow=glowTex;
   const glow=(par,x,y,z,s,op)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:op||.7}));sp.scale.set(s,s,1);sp.position.set(x,y,z);par.add(sp);return sp};
   // gruppi: tutto cio' che e' di Natale si accende e si spegne insieme. Gli addobbi di un piano stanno nel gruppo del piano, cosi' salgono con lui.
   const G={b:new THREE.Group(),0:new THREE.Group(),1:new THREE.Group(),2:new THREE.Group(),r:new THREE.Group()};xm.grp=Object.values(G);
@@ -1560,8 +1760,8 @@ function xmBuild(){xm.built=true;const lam=c=>new THREE.MeshStandardMaterial({ro
   {const m=new THREE.Mesh(new THREE.PlaneGeometry(324,334),lam(0xEEF3FA));m.rotation.x=-Math.PI/2;m.position.set(-28,-.235,47);G.b.add(m);
     const sm=new THREE.MeshStandardMaterial({roughness:.85,metalness:0,envMapIntensity:.5,color:0xF4F8FF,transparent:true,opacity:.74,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
     if(XREF.roof)G.r.add(new THREE.Mesh(XREF.roof.geometry,sm));if(XREF.roofB)G.b.add(new THREE.Mesh(XREF.roofB.geometry,sm));
-    const N=1700,a=new Float32Array(N*3);for(let i=0;i<N;i++){a[i*3]=Math.random()*80-40;a[i*3+1]=Math.random()*46;a[i*3+2]=Math.random()*80-40}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));xm.snow=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.13,transparent:true,opacity:.9,depthWrite:false}));xm.snow.frustumCulled=false;G.b.add(xm.snow)}
+    const N=5100,a=new Float32Array(N*3);for(let i=0;i<N;i++){a[i*3]=Math.random()*80-40;a[i*3+1]=Math.random()*46;a[i*3+2]=Math.random()*80-40}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setDrawRange(0,1700);xm.snow=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.13,transparent:true,opacity:.9,depthWrite:false}));xm.snow.frustumCulled=false;G.b.add(xm.snow)}
 
   // ---------- cielo: stelle e stella cometa ----------
   {const N=420,a=new Float32Array(N*3);for(let i=0;i<N;i++){const th=Math.random()*Math.PI*2,ph=Math.random()*1.15+.08,R=720;a[i*3]=Math.sin(th)*Math.cos(ph)*R;a[i*3+1]=Math.sin(ph)*R;a[i*3+2]=Math.cos(th)*Math.cos(ph)*R}
@@ -1618,7 +1818,7 @@ function xmTick(dt,now){const t=now/1000;xm.d=(xm.d+xm.v*dt)%xm.L;
     for(let i=0;i<S.N;i++){if(S.life[i]<=0)continue;S.life[i]-=dt;if(S.life[i]<=0){P[i*3+1]=-999;continue}P[i*3]+=S.vel[i*3]*dt;P[i*3+1]+=S.vel[i*3+1]*dt;P[i*3+2]+=S.vel[i*3+2]*dt}S.g.attributes.position.needsUpdate=true}
   // neve: i fiocchi stanno in una scatola che segue la camera e rientrano dall'altro lato
   {const P=xm.snow.geometry.attributes.position.array,c=camera.position;xm.snow.position.set(Math.round(c.x/80)*80,0,Math.round(c.z/80)*80);const ox=c.x-xm.snow.position.x,oz=c.z-xm.snow.position.z;
-    for(let i=0;i<P.length;i+=3){P[i+1]-=dt*(1.1+(i%7)*.12);P[i]+=Math.sin(t+i)*dt*.25;if(P[i+1]<-1)P[i+1]+=46;if(P[i]-ox>40)P[i]-=80;else if(P[i]-ox<-40)P[i]+=80;if(P[i+2]-oz>40)P[i+2]-=80;else if(P[i+2]-oz<-40)P[i+2]+=80}
+    for(let i=0,n=Math.min(P.length,xm.snow.geometry.drawRange.count*3);i<n;i+=3){P[i+1]-=dt*(1.1+(i%7)*.12);P[i]+=Math.sin(t+i)*dt*.25;if(P[i+1]<-1)P[i+1]+=46;if(P[i]-ox>40)P[i]-=80;else if(P[i]-ox<-40)P[i]+=80;if(P[i+2]-oz>40)P[i+2]-=80;else if(P[i+2]-oz<-40)P[i+2]+=80}
     xm.snow.geometry.attributes.position.needsUpdate=true;xm.snow.position.y=Math.max(0,c.y-20)}
   // lampadine che cambiano colore, LED dei piani, cometa che pulsa
   {const k=Math.floor(t/.45),pal=[0xFF3B30,0x34C759,0xFFD60A,0x4DA3FF,0xFFF4D6];if(k!==xm.bk){xm.bk=k;xm.bm.forEach((m,i)=>sc(m.color,pal[(i+k)%5]))}
@@ -1636,6 +1836,7 @@ function xmCam(dt){const a=xmP(xm.d-2.3,xm.v0),b=xmP(xm.d+3.6,xm.v1);a.y+=1.12;b
   if(!xm.cok){xm.cp.copy(a);xm.ct.copy(b);xm.cok=true}else{const k=1-Math.exp(-dt*7);xm.cp.lerp(a,k);xm.ct.lerp(b,k)}
   camera.position.copy(xm.cp);camera.lookAt(xm.ct)}
 function xmSet(on){if(!ok3d)return;if(on&&pr.on)prSet(false);xm.on=on;if(on&&!xm.built)xmBuild();if(xm.grp)for(const g of xm.grp)g.visible=on;
+  if(on&&!xt.g)xtBuild();if(on)xtFx();else{if(xt.tool)xtTool(null);xtStop();xt.cam=0}document.body.classList.toggle('xmas',on);   // l'albero da allestire (sezione 11)
   $('xmBtn').setAttribute('aria-pressed',String(on));$('xmBar').style.display=on?'flex':'none';
   if(on){closeEdit(true);st.vis=[1,1,1,1];xmGap(0)}xmMode(xm.mode);domo();apply();
   const au=xmAudio();if(on&&xm.music&&au.src){au.volume=.55;au.play().catch(()=>{})}else au.pause()}
@@ -1729,7 +1930,7 @@ function prPen(kind,t){const hex=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(
 function prShot(a,px){const ev=pr.ev,f0=camera.fov,a0=camera.aspect,sa=fig.clientWidth/fig.clientHeight,W=a>=1?px:Math.round(px*a),H=a>=1?Math.round(px/a):px;
   for(const L of LAY){L.off=L.tgt;L.g.position.y=L.off;if(L.park)L.g.visible=false}                        // i piani in movimento vanno subito a destinazione
   const hid=[HL,...LAY.map(L=>L.prPin)].filter(o=>o&&o.visible);for(const o of hid)o.visible=false;         // l'evidenza gialla e i numeri di lavoro non si stampano
-  XREF.place();camera.aspect=a;if(a>sa)camera.fov=2*Math.atan(Math.tan(f0*Math.PI/360)*sa/a)*180/Math.PI;camera.updateProjectionMatrix();
+  XREF.place();XREF.chTick();camera.aspect=a;if(a>sa)camera.fov=2*Math.atan(Math.tan(f0*Math.PI/360)*sa/a)*180/Math.PI;camera.updateProjectionMatrix();
   renderer.setPixelRatio(1);renderer.setSize(W,H,false);renderer.render(scene,camera);
   // la tela WebGL e' trasparente (il cielo e' lo sfondo CSS della scena): la si copia subito, nello stesso passo, su una tela con lo sfondo
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
@@ -1970,12 +2171,14 @@ function popClick(e){if(!ok3d||!PMAT)return;
     const room=roomAt(L,h.point.x,h.point.z);if(!room){toast('Tocca il pavimento di un locale.');return}
     if('szyxv'.includes(room.k)||room.T.solid){toast('In questo locale non si mettono persone.');return}
     f=L.f;y=room.y0;low=h.point.y-L.g.position.y-y<.15;tx=h.point.x;tz=h.point.z;x=Math.min(room.x2-.3,Math.max(room.x1+.3,tx));z=Math.min(room.z2-.3,Math.max(room.z1+.3,tz))}
-  else{const hb=XREF.base.visible?rc.intersectObject(XREF.base,true).find(q=>q.object.isMesh&&q.object.parent!==XREF.pout):null;if(!hb)return;
-    if(hb.point.y>.5||hb.point.y<-1){toast('Tocca il terreno, non un edificio o un albero.');return}
-    f=-1;x=tx=hb.point.x;z=tz=hb.point.z;y=hb.point.y;const rm=roomAt(LAY[0],x,z);if(rm&&!rm.T.ext){toast('Per mettere una persona dentro la scuola mostra il piano terra.');return}}
+  else{const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};   // il raggio di Three colpisce anche gli oggetti spenti: le pareti della chiesa tolte dalla vista vanno scartate a mano
+    const hb=XREF.base.visible?rc.intersectObject(XREF.base,true).find(q=>q.object.isMesh&&q.object.parent!==XREF.pout&&shown(q.object)):null;if(!hb)return;
+    const walk=!!hb.object.userData.walk;low=walk||(hb.point.y<=.5&&hb.point.y>=-1);   // walk: il pavimento della chiesa, che sta a +0,42 e sul presbiterio a +1,02
+    if(!low&&pp.pose!==1&&!(psel&&psel.p>0)){toast(XREF.chTick&&hb.point.y<3?'Tocca un punto libero del pavimento.':'Tocca il terreno, non un edificio o un albero.');return}
+    f=-1;x=tx=hb.point.x;z=tz=hb.point.z;y=hb.point.y;const rm=roomAt(LAY[0],x,z);if(rm&&!rm.T.ext&&!walk){toast('Per mettere una persona dentro la scuola mostra il piano terra.');return}}
   const mv=psel,sit=mv?mv.p>0:pp.pose===1,o={m:mv?mv.m:pp.cur,p:0,f,x,y,z,r:Math.atan2(camera.position.x-x,camera.position.z-z),hs:0};
   if(sit){let s=null,bd=1.15;
-    if(f>=0)for(const q of LAY[f].seats){const d=Math.hypot(q[0]-tx,q[2]-tz);if(d<bd&&Math.abs(q[1]-y)<.6&&!ppl.some(u=>u!==mv&&u.f===f&&u.p===1&&Math.hypot(u.x-q[0],u.z-q[2])<.2)){bd=d;s=q}}
+    for(const q of (f>=0?LAY[f].seats:XREF.seats||[])){const d=Math.hypot(q[0]-tx,q[2]-tz);if(d<bd&&(f<0||Math.abs(q[1]-y)<.6)&&!ppl.some(u=>u!==mv&&u.f===f&&u.p===1&&Math.hypot(u.x-q[0],u.z-q[2])<.2)){bd=d;s=q}}   // all'aperto le sedute sono i banchi della chiesa
     if(s){o.p=1;o.x=s[0];o.y=s[1];o.z=s[2];o.hs=s[5];if(s[3]||s[4])o.r=Math.atan2(s[3],s[4])}
     else if(low)o.p=2;else{toast('Tocca il pavimento, oppure vicino a una sedia libera.');return}}
   else if(!low){toast('Tocca un punto libero del pavimento.');return}
@@ -1998,7 +2201,330 @@ if(ok3d){
   $('pClear').onclick=()=>{if(!ppl.length||!confirm('Tolgo tutte le persone dalla scuola?'))return;pSelect(null);for(const o of ppl)pUnmesh(o);ppl.length=0;pSave();pCount();redraw()};
 }
 
-window.__xm=xm;xm.dbg={view,cam,pr,prMake,prSet,prLay,setStyle,STY,ppl,pp,setMode};   // solo per le prove: da console si puo' spostare la slitta lungo il percorso (xm.d, in metri) e la vista (xm.dbg.view)
+
+/* ====================================================================================================
+   11. L'ALBERO DI NATALE DA ALLESTIRE (richieste di Andrea del 29/11/2026)
+   Nella modalita' Natale, al centro del campo da basket c'e' un grande albero che lo studente allestisce. Sceglie tutto lui:
+   - STILE: forma (classico, slanciato, largo, moderno), altezza (5, 7, 9 m), colore dei rami, neve sui rami, base;
+     luci (colore e movimento), festone (colore e tipo), puntale (forma e colore). Sei "stili pronti" impostano queste
+     scelte con un tocco e "A sorpresa" le tira a sorte: nessuno dei due tocca gli addobbi appesi.
+   - ADDOBBI: otto forme (pallina, stella, fiocco, campanella, bastoncino di zucchero, cuore, fiocco di neve, ghiacciolo)
+     per otto colori, tre grandezze e tre finiture; si appendono toccando i rami. I regali si mettono toccando il campo.
+     "Togli" leva un addobbo o un regalo con un tocco. Al massimo 160 addobbi e 24 regali.
+   - EFFETTI DA FILM: "Accendi l'albero" (buio, conto alla rovescia, le luci che salgono fascia per fascia, lampo sul
+     puntale, fuochi d'artificio), tre movimenti di camera, fuochi d'artificio, scintille dorate, riflettori, alone
+     luminoso, notte fonda, bande da film, nevicata piu' o meno fitta, foto in PNG.
+   Com'e' fatto (soluzioni da riusare):
+   - L'albero sono k balze a cono (xtTier); xtR(y) da' il raggio della sagoma alla quota y e guida luci, festone,
+     scintille e addobbi. Un addobbo e' salvato come [forma, colore, angolo, quota in frazione dell'altezza]: la
+     posizione si ricalcola dalla sagoma, cosi' cambiando forma o altezza gli addobbi restano appoggiati ai rami.
+   - Le lampadine sono 18 InstancedMesh (6 fasce d'altezza x 3 serie), ognuna con un suo MeshBasicMaterial: il colore
+     del materiale moltiplica quello delle istanze, quindi i movimenti (a turno, onda, respiro, scintillio) e
+     l'accensione dal basso costano 18 numeri per fotogramma, senza toccare la geometria.
+   - Fuochi e scintille sono THREE.Points a miscela additiva con una riserva fissa di particelle: con la miscela
+     additiva "piu' scuro" vuol dire "piu' trasparente", quindi per spegnere una particella basta scurirne il colore
+     (PointsMaterial non ha un'opacita' per punto). I riflettori sono coni aperti additivi con il colore dei vertici che
+     sfuma verso la punta.
+   - Il buio (Notte fonda e accensione) e' un numero xt.dk tra 0 e 1 che sfuma nel tempo: xtAmb() lo applica alle luci
+     della scena e al cielo, che e' lo sfondo CSS della figura (un velo scuro sopra il gradiente del tramonto).
+   - La luce delle lampadine sul campo e' una PointLight vera, creata una volta sola e mai tolta: aggiungere o togliere
+     una luce cambia il conto delle luci e fa ricompilare tutti i materiali.
+   - Tutto cio' che non dipende dallo stile (alone, luce, riflettori, particelle) sta nel gruppo xt.fx, costruito una
+     volta; il gruppo xt.g dell'albero si rifa' a ogni scelta.
+   - La foto: il canvas WebGL e' trasparente (il cielo e' CSS), quindi si ridisegna la scena e la si compone su un
+     canvas 2D sopra lo stesso gradiente, nello stesso compito in cui si e' fatto il render (senza preserveDrawingBuffer).
+   L'albero sta nel gruppo di Natale del contesto (xm.grp[0]): si vede solo a modalita' accesa e nasce alla prima accensione.
+   Salvataggio in localStorage, chiave modellinoScuola.albero.v1 (v:2; i salvataggi della prima versione vengono convertiti).
+   ==================================================================================================== */
+const XTKEY='modellinoScuola.albero.v1',XTMAX=160,XTC=[14,7.5];   // XTC: centro del campo da basket (28 x 15 m dall'origine)
+const XTB=[0xC62828,0xD4A017,0x1F5FBF,0xC9CED6,0x2E8B57,0x7B4FB5,0xF4F6F8,0xE86AA6],XTBN=['Rosso','Oro','Blu','Argento','Verde','Viola','Bianco','Rosa'];
+const XTO={b:'Pallina',s:'Stella',f:'Fiocco',c:'Campanella',k:'Bastoncino di zucchero',h:'Cuore',n:'Fiocco di neve',i:'Ghiacciolo'};
+const XTS=[{k:6,rf:.3},{k:7,rf:.22},{k:5,rf:.38},{k:1,rf:.27}];   // forme: numero di balze e raggio della piu' bassa, in altezze
+const XTCOL=[0x237A42,0x14532D,0xF2F5F7,0x9FD3E6,0xC9A227],XTGAR=[0,0xD4A017,0xC62828,0xC9CED6],XTTOP=[0xFFD23F,0xDDE3EA,0xD63A3A],XTSZ=[.022,.028,.036];
+const XTLC=[null,[0xFFE9A8],[0xCFE8FF,0xFFFFFF,0x9FD0FF],[0xFF4D3D,0xFFD23F,0x4DA3FF,0x59D36B,0xFF7AD9],[0xFF4D3D,0xFFD23F]],XTLG=[0xFFD9A0,0xFFD9A0,0xBFDFFF,0xFFD0E4,0xFFB878];   // colori delle lampadine e della luce che fanno
+const XTFIN=[undefined,{metalness:.05,roughness:.75,envMapIntensity:.5},{metalness:1,roughness:.06,envMapIntensity:1.7}];
+const XTSKY=[[0,'#141E44'],[.38,'#2B3A72'],[.68,'#7A5C8E'],[.9,'#E0906A'],[1,'#F4BE8C']];   // il cielo di Natale (lo stesso di domo), qui a fermate perche' serve anche alla foto
+// le variabili che sceglie lo studente: valore di partenza e valori ammessi (un elenco, oppure quante sono le scelte)
+const XTD={h:7,shape:0,col:0,snow:0,base:0,lights:0,anim:1,gar:0,garT:0,top:0,topC:0,size:1,fin:0,ci:0,fw:0,spk:0,spot:0,glow:0,dark:0,bars:0,fall:1,cam:0};
+const XTN={h:[5,7,9],shape:4,col:5,snow:2,base:4,lights:5,anim:5,gar:4,garT:3,top:4,topC:3,size:3,fin:3,ci:8,fw:2,spk:2,spot:2,glow:2,dark:2,bars:2,fall:3,cam:4};
+const XTRB=['h','shape','col','snow','base','lights','gar','garT','top','topC','size','fin'];   // le scelte che fanno rifare l'albero
+const XTP=[['Classico',{shape:0,col:0,snow:0,base:0,lights:1,anim:1,gar:1,garT:0,top:1,topC:0,fin:0,ci:0}],['Ghiaccio',{shape:1,col:3,snow:1,base:2,lights:2,anim:4,gar:3,garT:1,top:1,topC:1,fin:2,ci:3}],
+  ['Oro',{shape:0,col:1,snow:0,base:1,lights:1,anim:3,gar:1,garT:1,top:1,topC:0,fin:2,ci:1}],['Arcobaleno',{shape:2,col:0,snow:0,base:0,lights:3,anim:2,gar:3,garT:2,top:1,topC:0,fin:0,ci:5}],
+  ['Nordico',{shape:1,col:1,snow:1,base:3,lights:1,anim:0,gar:2,garT:0,top:3,topC:2,fin:1,ci:6}],['Caramella',{shape:3,col:2,snow:0,base:0,lights:4,anim:1,gar:2,garT:2,top:3,topC:2,fin:0,ci:7}]];
+const xtOk=(k,v)=>Array.isArray(XTN[k])?XTN[k].includes(v):Number.isInteger(v)&&v>=0&&v<XTN[k];
+Object.assign(xt,XTD);
+try{const d=JSON.parse(localStorage.getItem(XTKEY));if(d&&typeof d==='object'){const old=d.v!==2;for(const k in XTN)if(k!=='cam'&&xtOk(k,d[k]))xt[k]=d[k];
+  if(old){if(d.snow===true)xt.snow=1;if(d.lights===2)xt.lights=3}   // prima versione: neve vero/falso, luci 0 spente, 1 calde, 2 colorate
+  // prima versione: addobbo [tipo, colore, x, y, z, nx, nz] in frazioni dell'altezza -> [tipo, colore, angolo, quota]
+  xt.items=(Array.isArray(d.items)?d.items:[]).map(a=>Array.isArray(a)&&a.length===7?[a[0],a[0]==='b'?a[1]:a[0]==='f'?0:1,+Math.atan2(a[4],a[2]).toFixed(3),a[3]]:a)
+    .filter(a=>Array.isArray(a)&&a.length===4&&typeof a[0]==='string'&&XTO[a[0]]&&XTB[a[1]]!==undefined&&Number.isFinite(a[2])&&Number.isFinite(a[3])&&a[3]>=.1&&a[3]<=1).slice(0,XTMAX);
+  xt.gifts=(Array.isArray(d.gifts)?d.gifts:[]).filter(a=>Array.isArray(a)&&a.length===5&&a.every(Number.isFinite)).map(a=>old?[a[0],a[1],[0,2,4,1,5][a[2]],a[3],a[4]]:a).filter(a=>XTB[a[2]]!==undefined).slice(0,24)}}catch(e){}
+const xtSave=()=>{try{const d={v:2,items:xt.items,gifts:xt.gifts};for(const k in XTN)if(k!=='cam')d[k]=xt[k];localStorage.setItem(XTKEY,JSON.stringify(d))}catch(e){}};   // la camera in movimento non si salva: riaprendo sarebbe una sorpresa
+// balza i: quota della base, raggio, altezza. Le balze coprono da 0,1 h alla punta e ognuna parte al 40% di quella sotto
+const xtTier=i=>{const S=XTS[xt.shape],tt=.9/(1+(S.k-1)*.4);return{b:xt.h*(.1+i*.4*tt),r:xt.h*S.rf*(S.k>1?1-i*.75/(S.k-1):1),t:xt.h*tt}};
+const xtR=y=>{let m=0;for(let i=0;i<XTS[xt.shape].k;i++){const q=xtTier(i),u=(y-q.b)/q.t;if(u>=0&&u<=1)m=Math.max(m,q.r*(1-u))}return m};
+// i materiali dell'albero riflettono sempre il cielo del tramonto (envMap proprio): con la notte fonda la scena passa all'ambiente notturno e,
+// senza questo, palline e festoni metallici rifletterebbero il buio e diventerebbero nere
+const xtMat=(c,o)=>{const k=c+JSON.stringify(o||0);return xt.mats[k]||(xt.mats[k]=new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),metalness:.55,roughness:.24,envMapIntensity:1.2,envMap:LIGHTS.env.xmas},o)))};
+const xtStar=()=>{const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=i*Math.PI/5+Math.PI/2,q=i%2?.42:1;i?sh.lineTo(Math.cos(a)*q,Math.sin(a)*q):sh.moveTo(Math.cos(a)*q,Math.sin(a)*q)}sh.closePath();return new THREE.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:false})};
+const xtHeart=()=>{const s=new THREE.Shape();s.moveTo(0,-1);s.bezierCurveTo(-1.5,-.1,-1.25,1.05,-.55,1.05);s.bezierCurveTo(-.2,1.05,0,.8,0,.55);s.bezierCurveTo(0,.8,.2,1.05,.55,1.05);s.bezierCurveTo(1.25,1.05,1.5,-.1,0,-1);
+  const g=new THREE.ExtrudeGeometry(s,{depth:.36,bevelEnabled:true,bevelThickness:.12,bevelSize:.1,bevelSegments:2,curveSegments:10});g.translate(0,0,-.18);return g};
+// bastoncino di zucchero: un tubo a J diviso in anelli; i gruppi della geometria alternano due materiali (bianco e colore), cosi' le righe non chiedono una texture
+const xtCane=()=>{const P=[[0,-1.3],[0,-.4],[0,.5],[.13,.92],[.45,1.05],[.77,.92],[.9,.5]].map(p=>new THREE.Vector3(p[0],p[1],0)),g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),18,.17,7,false);g.clearGroups();for(let s=0;s<18;s++)g.addGroup(s*42,42,s%2);return g};
+const xtGeo=()=>xt.geo||(xt.geo={b:new THREE.SphereGeometry(1,14,10),k:new THREE.CylinderGeometry(.3,.3,.32,8),s:xtStar(),c:new THREE.CylinderGeometry(.32,1,1.25,12),x:new THREE.BoxGeometry(1,1,1),h:xtHeart(),j:xtCane(),n:new THREE.BoxGeometry(2.3,.24,.16),i:new THREE.ConeGeometry(.36,2.5,8)});
+function xtBuild(){if(!ok3d||!xm.grp)return;const par=xm.grp[0],h=xt.h,S=XTS[xt.shape],mat={metalness:0,roughness:.85,envMapIntensity:.4},o=new THREE.Object3D(),c=new THREE.Color(),G=xtGeo();
+  if(!xt.fx)xtFxBuild();
+  if(xt.g){par.remove(xt.g);xt.g.traverse(q=>{if(q.geometry&&q.userData.own)q.geometry.dispose()})}
+  const g=xt.g=new THREE.Group();g.position.set(XTC[0],0,XTC[1]);par.add(g);xt.cones=[];xt.om=[];xt.gm=[];xt.lm=[];
+  const put=(geo,m,x,y,z,sh)=>{const me=new THREE.Mesh(geo,m);me.position.set(x,y,z);me.castShadow=true;me.userData.own=!sh;g.add(me);return me},cyl=(a,b,t,n,op)=>new THREE.CylinderGeometry(a,b,t,n,1,!!op);   // sh: geometria condivisa, da non buttare al prossimo rifacimento
+  // base: vaso (rosso, oro, argento) con il bordo, oppure cesto di vimini con i cerchi; poi il tronco
+  if(xt.base<3){const P=[[0xB5382E,0xD4A017],[0xD4A017,0xB5382E],[0xC9CED6,0x8E99A8]][xt.base];put(cyl(h*.085,h*.07,h*.1,20),xtMat(P[0],xt.base?{metalness:.6,roughness:.3,envMapIntensity:1.1}:{metalness:0,roughness:.6,envMapIntensity:.5}),0,h*.05,0);put(cyl(h*.092,h*.092,h*.014,20),xtMat(P[1]),0,h*.1,0)}
+  else{const wm={metalness:0,roughness:.9,envMapIntensity:.3};put(cyl(h*.095,h*.075,h*.1,20),xtMat(0xB08A55,wm),0,h*.05,0);for(const y of [.018,.05,.082,.1])put(new THREE.TorusGeometry(h*(.0765+y*.2),h*.0055,6,24),xtMat(0x8A6A3B,wm),0,h*y,0).rotation.x=Math.PI/2}
+  put(cyl(h*.03,h*.035,h*.1,10),xtMat(0x6B4423,mat),0,h*.13,0);
+  // chioma. Neve: di ogni balza si vede solo la fascia bassa (il resto sta dentro la balza sopra), quindi la neve e' una fascia
+  // bianca sulla parte alta di quella fascia, appena piu' in fuori del cono; l'ultima balza ha il suo cappuccio
+  const cm=xtMat(XTCOL[xt.col],xt.col===4?{metalness:.55,roughness:.38,envMapIntensity:1}:mat),sm=xtMat(0xF4F7FA,{metalness:0,roughness:.95,envMapIntensity:.3});
+  for(let i=0;i<S.k;i++){const q=xtTier(i),top=i===S.k-1;xt.cones.push(put(new THREE.ConeGeometry(q.r,q.t,S.k>1?28:40),cm,0,q.b+q.t/2,0));
+    if(xt.snow){const ra=u=>q.r*(1-u)+h*.006,u0=top?(S.k>1?.42:.7):.17,u1=top?1:.415;put(cyl(u1>=1?.001:ra(u1),ra(u0),q.t*(u1-u0),28,1),sm,0,q.b+q.t*(u0+u1)/2,0)}}
+  // luci: lampadine a spirale, divise in 6 fasce d'altezza x 3 serie; xtTick da' a ogni gruppo la sua luminosita'
+  if(xt.lights){const N=Math.round(h*22),sg=new THREE.SphereGeometry(h*.0105,8,6),cols=XTLC[xt.lights],B=[];
+    for(let i=0;i<N;i++){const t=i/N,y=h*(.13+.84*t),a=t*Math.PI*18,r=xtR(y)+h*.012,k=Math.min(5,Math.floor(t*6))*3+i%3;(B[k]||(B[k]=[])).push([Math.cos(a)*r,y,Math.sin(a)*r,cols[i%cols.length]])}
+    B.forEach((L,k)=>{const m=new THREE.MeshBasicMaterial({toneMapped:false}),im=new THREE.InstancedMesh(sg,m,L.length);im.userData.own=1;
+      L.forEach((p,j)=>{o.position.set(p[0],p[1],p[2]);o.updateMatrix();im.setMatrixAt(j,o.matrix);im.setColorAt(j,c.set(p[3]).convertSRGBToLinear())});g.add(im);xt.lm.push({m,band:k/3|0,ph:k%3,i:k})})}
+  // festone: nastro (un tubo), perle (sfere in fila) oppure due nastri che si incrociano
+  if(xt.gar){const gm=xtMat(XTGAR[xt.gar],{metalness:.6,roughness:.3,envMapIntensity:1.1}),sp=(s,n)=>{const pts=[];for(let i=0;i<=n;i++){const t=i/n,y=h*(.16+.76*t),a=s*(1-t*Math.PI*10)+(s<0?Math.PI:0),r=xtR(y)+h*.022;pts.push(new THREE.Vector3(Math.cos(a)*r,y-Math.abs(Math.sin(t*Math.PI*36))*h*.014,Math.sin(a)*r))}return pts};
+    if(xt.garT===1){const P=sp(1,260),im=new THREE.InstancedMesh(new THREE.SphereGeometry(h*.014,8,6),gm,P.length);im.userData.own=1;im.castShadow=true;P.forEach((p,j)=>{o.position.copy(p);o.updateMatrix();im.setMatrixAt(j,o.matrix)});g.add(im)}
+    else for(const s of xt.garT===2?[1,-1]:[1])put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp(s,150)),450,h*.013,6,false),gm,0,0,0)}
+  // puntale: stella, punta o fiocco, nel colore scelto e un po' luminoso di suo
+  {const tc=XTTOP[xt.topC],tm=xtMat(tc,{metalness:.5,roughness:.3,envMapIntensity:1.2,emissive:new THREE.Color(tc).convertSRGBToLinear().multiplyScalar(.3)});
+    if(xt.top===1)put(xtStar(),tm,0,h*1.045,-h*.0075).scale.setScalar(h*.05);
+    else if(xt.top===2){put(new THREE.SphereGeometry(h*.03,14,10),tm,0,h*1.012,0);put(new THREE.ConeGeometry(h*.014,h*.1,10),tm,0,h*1.085,0)}
+    else if(xt.top===3){const bm=xtMat(tc,{metalness:.15,roughness:.55,envMapIntensity:.7});for(const e of [-1,1]){put(G.b,bm,e*h*.042,h*1.03,0,1).scale.set(h*.042,h*.028,h*.017);const tl=put(G.x,bm,e*h*.024,h*.982,h*.02,1);tl.scale.set(h*.02,h*.075,h*.006);tl.rotation.z=e*.35}put(G.b,bm,0,h*1.03,0,1).scale.setScalar(h*.018)}}
+  xt.pl.color.set(XTLG[xt.lights]).convertSRGBToLinear();xt.gl[0].material.color.set(XTLG[xt.lights]);xt.gl[1].material.color.set(xt.topC===1?0xDCEBFF:xt.topC===2?0xFFB0A0:0xFFE7A8);
+  xtItems();xtGifts();xgMesh();redraw()}   // xgMesh: il rotolo della pergamena (sezione 12)
+// posizione di un addobbo [forma, colore, angolo, quota] sulla sagoma di adesso: appena fuori dai rami e un po' sotto il punto toccato
+const xtPos=(a,r)=>{const y=a[3]*xt.h,R=xtR(y)+r*.75;return[Math.cos(a[2])*R,y-r*.4,Math.sin(a[2])*R]};
+function xtItems(){const g=xt.g,h=xt.h,r=h*XTSZ[xt.size];if(!g)return;for(const m of xt.om)g.remove(m);xt.om=[];const G=xtGeo(),fm=c=>xtMat(c,XTFIN[xt.fin]),gold=xtMat(0xD4A017),soft={metalness:.1,roughness:.6,envMapIntensity:.6};
+  xt.items.forEach((a,i)=>{const ty=a[0],col=XTB[a[1]],p=xtPos(a,r),it=new THREE.Group(),add=(geo,m,px,py,pz,sx,sy,sz,rz)=>{const me=new THREE.Mesh(geo,m);me.position.set(px,py,pz);me.scale.set(sx,sy,sz);if(rz)me.rotation.z=rz;me.castShadow=true;me.userData.xi=i;it.add(me)};
+    it.position.set(p[0],p[1],p[2]);it.rotation.y=Math.PI/2-a[2];   // l'asse z dell'addobbo guarda in fuori: stelle, cuori e fiocchi si vedono di fronte
+    if(ty==='b'){add(G.b,fm(col),0,0,0,r,r,r);add(G.k,gold,0,r*1.05,0,r,r,r)}
+    else if(ty==='s')add(G.s,fm(col),0,0,-r*.2,r*1.35,r*1.35,r*1.35);
+    else if(ty==='f'){const m=xtMat(col,soft);for(const e of [-1,1])add(G.b,m,e*r*.95,0,0,r*.95,r*.62,r*.36);add(G.b,m,0,0,r*.1,r*.42,r*.42,r*.42)}
+    else if(ty==='c'){add(G.c,fm(col),0,0,0,r*.95,r*.95,r*.95);add(G.b,fm(col),0,-r*.72,0,r*.3,r*.3,r*.3)}
+    else if(ty==='k')add(G.j,[xtMat(0xF7F7F4,soft),xtMat(col,soft)],-r*.4,-r*.1,0,r*.85,r*.85,r*.85);
+    else if(ty==='h')add(G.h,fm(col),0,-r*.1,0,r*.85,r*.85,r*.85);
+    else if(ty==='n'){for(let q=0;q<3;q++)add(G.n,fm(col),0,0,0,r*.62,r*.62,r*.62,q*Math.PI/3+Math.PI/2);add(G.b,fm(col),0,0,0,r*.24,r*.24,r*.2)}
+    else{add(G.i,xtMat(col,{metalness:.2,roughness:.08,envMapIntensity:1.6}),0,-r*.95,0,r*.8,r*.8,r*.8,Math.PI);add(G.k,gold,0,r*.1,0,r,r,r)}
+    g.add(it);xt.om.push(it)})}
+// i regali sul campo: [x, z, colore, grandezza, rotazione], posizione in frazioni dell'altezza
+function xtGifts(){const g=xt.g,h=xt.h;if(!g)return;for(const m of xt.gm)g.remove(m);xt.gm=[];const bg=xtGeo().x,pl={metalness:.05,roughness:.7,envMapIntensity:.5},rb={metalness:.2,roughness:.5,envMapIntensity:.7};
+  xt.gifts.forEach((a,i)=>{const [x,z,ci,sz,ry]=a,s=h*.06*sz,rc=ci===6?0xC62828:0xF4E9C8,it=new THREE.Group(),add=(col,sx,sy,sz_,o)=>{const me=new THREE.Mesh(bg,xtMat(col,o));me.scale.set(sx,sy,sz_);me.position.y=sy/2;me.castShadow=true;me.userData.gi=i;it.add(me)};
+    add(XTB[ci],s,s*.8,s,pl);add(rc,s*1.02,s*.81,s*.16,rb);add(rc,s*.16,s*.81,s*1.02,rb);it.position.set(x*h,0,z*h);it.rotation.y=ry;g.add(it);xt.gm.push(it)})}
+const xtCount=()=>{$('xtCount').textContent='Addobbi: '+xt.items.length+' di '+XTMAX+' · regali: '+xt.gifts.length+' di 24'};
+const xtAfter=()=>{xtSave();xtCount();redraw()};
+// ---------- effetti: tutto cio' che non dipende dallo stile, costruito una volta sola ----------
+function xtFxBuild(){const f=xt.fx=new THREE.Group(),AD=THREE.AdditiveBlending;f.position.set(XTC[0],0,XTC[1]);xm.grp[0].add(f);xt.v=new THREE.Vector3();
+  const spr=()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:xm.glow,blending:AD,depthWrite:false,transparent:true,opacity:0,toneMapped:false}));s.visible=false;f.add(s);return s};
+  xt.gl=[spr(),spr()];xt.pl=new THREE.PointLight(0xFFD9A0,0,40,2);f.add(xt.pl);   // alone della chioma, alone del puntale, luce delle lampadine sul campo
+  // riflettori: quattro coni aperti agli angoli del campo, la punta a terra; l'asse lungo z perche' lookAt punta lo z dell'oggetto
+  {const geo=new THREE.CylinderGeometry(1,.05,1,24,1,true);geo.translate(0,.5,0);geo.rotateX(Math.PI/2);const P=geo.attributes.position,K=new Float32Array(P.count*3);for(let i=0;i<P.count;i++)K[i*3]=K[i*3+1]=K[i*3+2]=Math.pow(1-P.getZ(i),1.6);geo.setAttribute('color',new THREE.BufferAttribute(K,3));
+    xt.B=[[-13,-6.5,0xFFF2D0],[13,-6.5,0xBFD8FF],[13,6.5,0xFFF2D0],[-13,6.5,0xBFD8FF]].map(q=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:q[2],vertexColors:true,transparent:true,opacity:.1,blending:AD,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));m.position.set(q[0],.3,q[1]);m.visible=false;m.frustumCulled=false;f.add(m);return m})}
+  const pool=(N,size)=>{const P=new Float32Array(N*3),C=new Float32Array(N*3);for(let i=0;i<N;i++)P[i*3+1]=-999;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));
+    const pts=new THREE.Points(g,new THREE.PointsMaterial({size,map:xm.glow,vertexColors:true,transparent:true,depthWrite:false,blending:AD,toneMapped:false}));pts.frustumCulled=false;f.add(pts);return{N,P,C,g,pts}};
+  // fuochi d'artificio: V velocita', K colore pieno, L vita rimasta, L0 vita di partenza, rk razzi in salita
+  xt.F=Object.assign(pool(1500,.95),{V:new Float32Array(4500),K:new Float32Array(4500),L:new Float32Array(1500),L0:new Float32Array(1500),i:0,live:0,rk:[],next:0,col:[0xFF5A4D,0xFFD23F,0x59D36B,0x4DA3FF,0xFF7AD9,0xFFFFFF,0xFFA53D].map(c=>new THREE.Color(c).convertSRGBToLinear())});
+  // scintille dorate: per ognuna angolo di partenza, quota (0..1), velocita' di salita, fase del luccichio
+  {const K=xt.K=pool(240,.2),S=K.S=new Float32Array(960);for(let i=0;i<240;i++){S[i*4]=Math.random()*6.283;S[i*4+1]=Math.random();S[i*4+2]=.05+Math.random()*.07;S[i*4+3]=Math.random()*6.283}K.pts.visible=false}}
+function xtEmit(x,y,z,vx,vy,vz,life,c,k){const F=xt.F,i=F.i=(F.i+1)%F.N,j=i*3;if(F.L[i]<=0)F.live++;F.P[j]=x;F.P[j+1]=y;F.P[j+2]=z;F.V[j]=vx;F.V[j+1]=vy;F.V[j+2]=vz;F.L[i]=F.L0[i]=life;F.K[j]=c.r*k;F.K[j+1]=c.g*k;F.K[j+2]=c.b*k}
+function xtBurst(x,y,z,c){const W=xt.F.col[5];for(let i=0;i<120;i++){const u=Math.random()*2-1,a=Math.random()*6.283,s=Math.sqrt(1-u*u),v=i%5?5.2+Math.random()*2.6:2.2+Math.random()*1.6;xtEmit(x,y,z,Math.cos(a)*s*v,u*v,Math.sin(a)*s*v,1.6+Math.random()*1,i%6?c:W,2.3)}}
+function xtRocket(){const F=xt.F,a=Math.random()*6.283,d=3+Math.random()*9;F.rk.push({x:Math.cos(a)*d,z:Math.sin(a)*d*.55,y:.5,y1:xt.h+3+Math.random()*7,c:F.col[Math.random()*F.col.length|0]})}   // i razzi partono dal campo, attorno all'albero
+// il buio: luci della scena e cielo tra il tramonto di Natale (0) e la notte fonda (1). Lo chiama domo() a Natale acceso e xtTick mentre sfuma
+function xtAmb(){const k=xt.dk,L=(a,b)=>a+(b-a)*k;LIGHTS.hemi.intensity=L(.26,.09);LIGHTS.sun.intensity=L(.7,.16);LIGHTS.fill.intensity=L(.14,.03);scene.environment=LIGHTS.env[k>.5?'night':'xmas'];   // anche l'ambiente riflesso: da solo terrebbe la scena chiara come al tramonto
+  fig.style.background=(k>.002?'linear-gradient(rgba(4,7,22,'+(k*.88).toFixed(3)+'),rgba(4,7,22,'+(k*.8).toFixed(3)+')),':'')+'linear-gradient('+XTSKY.map(q=>q[1]+' '+q[0]*100+'%').join(',')+')'}
+// le scelte che non rifanno l'albero: bande da film (che tolgono anche le scritte dalla scena) e nevicata
+function xtFx(){fig.classList.toggle('cine',!!xt.bars);if(xm.snow){xm.snow.visible=xt.fall>0;xm.snow.geometry.setDrawRange(0,xt.fall>1?5100:1700)}const y=cam.T.y;apply();cam.T.y=y}   // apply: con le bande spariscono le scritte sulla scena; apply() rimette anche la quota della mira, che qui deve restare sull'albero
+function xtTick(dt,now){if(!xt.g)return false;const h=xt.h,t=now*.001;let any=false,lvl=6;
+  // l'accensione: 3 s di conto alla rovescia al buio, le fasce di luci che si accendono dal basso, il lampo sul puntale, i fuochi
+  if(xt.show){const S=xt.show;S.t+=dt;const n=S.t<3?3-Math.floor(S.t):0,el=$('xtShow');
+    if(n!==S.n){S.n=n;el.textContent=n||'';el.style.display=n?'grid':'none';if(n){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
+    lvl=S.t<3?0:Math.min(6,(S.t-3)/.38);if(S.t>5.3&&!S.fl){S.fl=1;xt.flash=1}
+    while(S.fw<S.at.length&&S.t>S.at[S.fw]){xtRocket();S.fw++}
+    if(S.t>11){xt.show=null;$('xtLight').textContent='Accendi l’albero'}any=true}
+  {const tg=xt.dark||xt.show?1:0;if(xt.dk!==tg){const d=tg-xt.dk;xt.dk+=Math.sign(d)*Math.min(Math.abs(d),dt*.9);xtAmb();any=true}}
+  // lampadine: una luminosita' per gruppo, secondo il movimento scelto e quanto e' salita l'accensione
+  let sum=0;const A=xt.anim;
+  for(const q of xt.lm){let k=1;
+    if(A===1)k=.22+1.05*Math.max(0,Math.cos(t*3.2-q.ph*2.094));                     // le tre serie a turno
+    else if(A===2)k=.22+1.1*Math.pow(.5+.5*Math.sin(t*3.4-q.band*1.05),2);          // un'onda che sale
+    else if(A===3)k=.38+.8*(.5+.5*Math.sin(t*1.6));                                 // respiro: tutte insieme
+    else if(A===4){const s=Math.sin((Math.floor(t*7)+q.i*7.13)*12.9898)*43758.5453;k=.28+s-Math.floor(s)}   // scintillio: un valore a caso per gruppo, sette volte al secondo
+    k*=Math.min(1,Math.max(0,lvl-q.band));q.m.color.setScalar(k);sum+=k}
+  const lit=xt.lm.length?Math.min(1.1,sum/xt.lm.length):0;if(xt.lm.length&&A)any=true;
+  // alone e luce sul campo seguono le lampadine; il lampo dell'accensione gonfia l'alone del puntale
+  {const G=xt.gl,fl=xt.flash,o0=xt.glow?lit*.42:0,o1=Math.min(1,(xt.glow&&xt.top?.7:0)+fl),s=h*(.55+fl*2)*(1+.06*Math.sin(t*5));
+    G[0].visible=o0>.004;G[0].position.y=h*.56;G[0].scale.set(h*2.1,h*2.5,1);G[0].material.opacity=o0;
+    G[1].visible=o1>.004;G[1].position.y=h*1.045;G[1].scale.set(s,s,1);G[1].material.opacity=o1;if(o1>.004)any=true;
+    if(fl){xt.flash=Math.max(0,fl-dt*.8);any=true}
+    xt.pl.position.y=h*.35;xt.pl.distance=h*5.5;xt.pl.intensity=lit*.85}
+  // riflettori che ondeggiano verso la punta
+  xt.B.forEach((B,j)=>{B.visible=!!xt.spot;if(!xt.spot)return;const a=t*(.45+j*.06)+j*1.7,L=Math.hypot(14.5,h)*1.22;xt.v.set(XTC[0]+Math.sin(a)*h*.3,h*(.9+.22*Math.sin(a*.7)),XTC[1]+Math.cos(a*1.3)*h*.3);B.lookAt(xt.v);B.scale.set(L*.06,L*.06,L);any=true});
+  // fuochi d'artificio: razzi che salgono lasciando la scia, poi lo scoppio; attrito e gravita' sulle particelle. Durante il conto alla rovescia tacciono
+  {const F=xt.F;if(xt.fw&&now>F.next&&!(xt.show&&xt.show.t<5.3)){xtRocket();F.next=now+650+Math.random()*1400}
+    for(let n=F.rk.length-1;n>=0;n--){const r=F.rk[n];r.y+=dt*15;xtEmit(r.x+(Math.random()-.5)*.1,r.y,r.z+(Math.random()-.5)*.1,(Math.random()-.5)*.4,-1.5,(Math.random()-.5)*.4,.45,F.col[1],1.1);if(r.y>=r.y1){xtBurst(r.x,r.y,r.z,r.c);F.rk.splice(n,1)}}
+    if(F.live>0){const P=F.P,V=F.V,C=F.C,K=F.K,dr=Math.exp(-1.5*dt);let live=0;
+      for(let i=0;i<F.N;i++){if(F.L[i]<=0)continue;const j=i*3;F.L[i]-=dt;if(F.L[i]<=0){P[j+1]=-999;C[j]=C[j+1]=C[j+2]=0;continue}live++;
+        V[j]*=dr;V[j+1]=V[j+1]*dr-2.6*dt;V[j+2]*=dr;P[j]+=V[j]*dt;P[j+1]+=V[j+1]*dt;P[j+2]+=V[j+2]*dt;const b=Math.pow(F.L[i]/F.L0[i],1.4)*(.75+.25*Math.sin(now*.03+i));C[j]=K[j]*b;C[j+1]=K[j+1]*b;C[j+2]=K[j+2]*b}
+      F.live=live;F.g.attributes.position.needsUpdate=F.g.attributes.color.needsUpdate=true;any=true}}
+  // scintille dorate: salgono a spirale lungo la sagoma e ricominciano dal basso
+  {const K=xt.K;K.pts.visible=!!xt.spk;if(xt.spk){const P=K.P,C=K.C,S=K.S;
+      for(let i=0;i<K.N;i++){const j=i*3,q=i*4;S[q+1]+=dt*S[q+2];if(S[q+1]>1)S[q+1]-=1;const u=S[q+1],y=h*(.06+u*1.02),r=xtR(y)+h*(.04+.005*((i*37)%10)),a=S[q]+u*9+t*.35,b=Math.sin(u*Math.PI)*(.35+.65*Math.abs(Math.sin(t*4+S[q+3])));
+        P[j]=Math.cos(a)*r;P[j+1]=y;P[j+2]=Math.sin(a)*r;C[j]=1.5*b;C[j+1]=1.15*b;C[j+2]=.5*b}
+      K.g.attributes.position.needsUpdate=K.g.attributes.color.needsUpdate=true;any=true}}
+  // camera che si muove da sola (non in regia): giro attorno, salita dal basso alla punta, avvicinamento. I valori inseguono la meta con dolcezza.
+  // Il campo e' lungo in x e stretto in z, con gli edifici a ridosso dei lati lunghi: il giro si stringe e si alza quando passa sopra i tetti
+  // (c2 vale 1 la'), salita e avvicinamento restano lungo l'asse del campo con un leggero ondeggiare, cosi' la camera non finisce dentro un edificio
+  if(xt.cam&&xm.mode!=='regia'){const T=xt.ct+=dt,e=Math.min(1,dt*2.2),u=.5-.5*Math.cos(T*(xt.cam===2?.33:.26)),c2=Math.pow(Math.cos(cam.th),2);let R,ph,ty;
+    if(xt.cam===1){R=h*2.6*(1-.25*c2);ph=1.12-.2*c2;ty=h*.52;cam.th+=dt*.24}
+    else{const ax=Math.round((cam.th-Math.PI/2)/Math.PI)*Math.PI+Math.PI/2+.3*Math.sin(T*.21);cam.th+=(ax-cam.th)*e*.5;
+      if(xt.cam===2){R=h*(1.5+.9*u);ph=1.47-.5*u;ty=h*(.16+.74*u)}else{R=h*(5.6-3.5*u);ph=1.05+.27*u;ty=h*(.44+.12*u)}}   // l'avvicinamento parte alto, sopra i tetti, e scende
+    cam.r+=(R-cam.r)*e;cam.ph+=(ph-cam.ph)*e;cam.T.x+=(XTC[0]-cam.T.x)*e;cam.T.y+=(ty-cam.T.y)*e;cam.T.z+=(XTC[1]-cam.T.z)*e;any=true}
+  return any}
+function xtGo(){if(!ok3d)return;if(xm.mode==='regia')xmMode('libera');cam.T.set(XTC[0],xt.h*.5,XTC[1]);cam.r=xt.h*3.4;cam.ph=1.2;cam.th=.7;redraw()}
+// "Accendi l'albero": se le luci sono spente mette le calde, inquadra l'albero se si sta guardando altrove, poi parte lo spettacolo (xtTick)
+function xtShow(){if(!ok3d||!xt.g)return;if(xt.show){xtStop();return}if(!xt.lights){xt.lights=1;xtSave();xtBuild()}if(xt.tool)xtTool(null);if(xm.mode==='regia')xmMode('libera');
+  if(!xt.cam&&(Math.hypot(cam.T.x-XTC[0],cam.T.z-XTC[1])>xt.h||cam.r>xt.h*6))xtGo();
+  xt.show={t:0,n:-1,fw:0,fl:0,at:[5.4,5.9,6.4,7,7.5,8.1,8.7,9.2]};$('xtLight').textContent='Ferma';xtUI();redraw()}
+function xtStop(){xt.show=null;xt.flash=0;const e=$('xtShow');e.style.display='none';e.textContent='';$('xtLight').textContent='Accendi l’albero';redraw()}
+function xtCamSet(v){xt.cam=v;xt.ct=0;if(v){if(xm.mode==='regia')xmMode('libera');if(xt.tool){xt.tool=null;$('hint').textContent=xt.hint||$('hint').textContent}}xtUI();redraw()}
+// foto dell'albero: cielo (gradiente e velo del buio), scena, bande; vedi la nota in testa alla sezione
+function xtPhoto(){if(!ok3d)return;renderer.render(scene,camera);const W=cv.width,H=cv.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,H);XTSKY.forEach(q=>gr.addColorStop(q[0],q[1]));g.fillStyle=gr;g.fillRect(0,0,W,H);
+  if(xt.dk>.002){g.fillStyle='rgba(4,7,22,'+(xt.dk*.84).toFixed(3)+')';g.fillRect(0,0,W,H)}g.drawImage(cv,0,0);if(xt.bars){g.fillStyle='#000';g.fillRect(0,0,W,Math.round(H*.09));g.fillRect(0,H-Math.round(H*.09),W,Math.round(H*.09))}
+  c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='albero-di-natale.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Foto salvata tra i file scaricati.')},'image/png')}
+function xtClick(e){if(!xt.g||!xt.tool)return;const bb=cv.getBoundingClientRect(),rc=new THREE.Raycaster(),h=xt.h,r=h*XTSZ[xt.size];scene.updateMatrixWorld(true);
+  rc.setFromCamera(new THREE.Vector2((e.clientX-bb.left)/bb.width*2-1,-((e.clientY-bb.top)/bb.height*2-1)),camera);
+  if(xt.tool==='x'){const hit=rc.intersectObjects([...xt.om,...xt.gm],true)[0];if(!hit){toast('Tocca un addobbo o un regalo per toglierlo.');return}
+    const u=hit.object.userData;if(u.xi!==undefined)xt.items.splice(u.xi,1);else xt.gifts.splice(u.gi,1);xtItems();xtGifts();xtAfter();return}
+  if(xt.tool==='g'){const t=-rc.ray.origin.y/rc.ray.direction.y;if(!(t>0))return;const x=rc.ray.origin.x+rc.ray.direction.x*t-XTC[0],z=rc.ray.origin.z+rc.ray.direction.z*t-XTC[1],d=Math.hypot(x,z);
+    if(d<h*.13||d>h*XTS[xt.shape].rf+2.2){toast('I regali vanno sul campo, attorno all’albero.');return}if(xt.gifts.length>=24){toast('Sotto l’albero ci sono già 24 regali.');return}
+    if(xt.gifts.some(q=>Math.hypot(q[0]*h-x,q[1]*h-z)<h*.08)){toast('Qui c’è già un regalo.');return}
+    const n=xt.gifts.length;xt.gifts.push([+(x/h).toFixed(4),+(z/h).toFixed(4),xt.ci,[1,1.35,.8][n%3],+((n*1.3)%1.6).toFixed(2)]);xtGifts();xtAfter();return}
+  const hit=rc.intersectObjects(xt.cones,false)[0];if(!hit){toast('Tocca i rami dell’albero.');return}
+  if(xt.items.length>=XTMAX){toast('L’albero è pieno: per aggiungere togli qualche addobbo.');return}
+  const p=hit.point,a=[xt.tool,xt.ci,+Math.atan2(p.z-XTC[1],p.x-XTC[0]).toFixed(3),+Math.min(.985,Math.max(.105,p.y/h)).toFixed(4)],q=xtPos(a,r);
+  if(xt.items.some(b=>{const w=xtPos(b,r);return Math.hypot(w[0]-q[0],w[1]-q[1],w[2]-q[2])<r*1.6})){toast('Qui c’è già un addobbo.');return}
+  xt.items.push(a);xtItems();xtAfter()}
+function xtUI(){document.querySelectorAll('#xtOpts [data-k]').forEach(b=>{if(b.type==='checkbox')b.checked=!!xt[b.dataset.k];else b.setAttribute('aria-pressed',String(xt[b.dataset.k]===+b.dataset.v))});
+  document.querySelectorAll('#xtPal button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===xt.tool)));$('xtPal').style.setProperty('--xc','#'+XTB[xt.ci].toString(16).padStart(6,'0'));xtCount()}
+// una scelta della scheda: la camera non si salva, le scelte di stile rifanno l'albero, le altre no. Scegliendo un colore senza addobbo in mano si prende la pallina
+function xtSetK(k,v){if(k==='cam'){xtCamSet(v);return}xt[k]=v;xtSave();if(XTRB.includes(k))xtBuild();else xtFx();if(k==='ci'&&!xt.tool)xtTool('b');else xtUI()}
+// stile pronto (i) oppure a sorpresa (-1): cambia solo le scelte di stile, mai gli addobbi appesi
+function xtPreset(i){if(i<0){for(const k of ['shape','col','snow','base','lights','anim','gar','garT','top','topC','fin'])xt[k]=Math.random()*XTN[k]|0;if(!xt.lights)xt.lights=1+(Math.random()*4|0);if(!xt.top)xt.top=1+(Math.random()*3|0)}else Object.assign(xt,XTP[i][1]);xtSave();xtBuild();xtUI()}
+// sceglie un addobbo (o nessuno): con un addobbo scelto i tocchi sul modello vanno all'albero, si esce dalla regia e la camera smette di muoversi da sola
+function xtTool(t){const was=xt.tool;xt.tool=t;if(t&&!was){xt.hint=$('hint').textContent;if(xm.mode==='regia')xtGo()}if(t)xt.cam=0;
+  $('hint').textContent=t?(t==='g'?'Tocca il campo attorno all’albero per mettere un regalo':t==='x'?'Tocca un addobbo o un regalo per toglierlo':'Tocca i rami per appendere l’addobbo')+' · trascina per girare attorno all’albero · “Fatto” quando hai finito':xt.hint||$('hint').textContent;xtUI()}
+// la scheda si costruisce da qui: gruppi richiudibili, scelte a pulsanti (o a pastiglie di colore), caselle per gli effetti
+if(ok3d){const hx6=c=>'#'+c.toString(16).padStart(6,'0'),mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e},box=$('xtOpts'),
+    sec=(title,open)=>{const d=mk('details','xd');d.open=!!open;d.appendChild(mk('summary','',title));box.appendChild(d);return d},
+    opt=(d,lab,k,names,vals,sw)=>{d.appendChild(mk('div','xl',lab));const g=mk('div','xo'+(sw?' xsw':'')),n=names.length,lg=names.some(s=>s.length>9);g.setAttribute('role','group');g.setAttribute('aria-label',lab);if(!sw)g.style.gridTemplateColumns='repeat('+(n<4?n:n===4?(lg?2:4):3)+',1fr)';
+      names.forEach((s,i)=>{const b=mk('button','',sw?'':s);b.type='button';b.dataset.k=k;b.dataset.v=vals?vals[i]:i;if(sw){b.style.setProperty('--c',hx6(sw[i]));b.title=s;b.setAttribute('aria-label',s)}b.onclick=()=>xtSetK(k,+b.dataset.v);g.appendChild(b)});d.appendChild(g)},
+    chk=(d,lab,k)=>{const l=mk('label','chk'),i=mk('input');i.type='checkbox';i.dataset.k=k;i.onchange=()=>xtSetK(k,i.checked?1:0);l.appendChild(i);l.appendChild(document.createTextNode(' '+lab));d.appendChild(l)};
+  let d=sec('Stili pronti',true);
+  {const g=mk('div','xo');g.style.gridTemplateColumns='repeat(3,1fr)';XTP.forEach((p,i)=>{const b=mk('button','xp'),v=p[1],dots=mk('span');b.type='button';for(const c of [XTCOL[v.col],XTLC[v.lights][0],XTB[v.ci]]){const o=mk('i');o.style.background=hx6(c);dots.appendChild(o)}b.appendChild(dots);b.appendChild(mk('span','',p[0]));b.onclick=()=>xtPreset(i);g.appendChild(b)});d.appendChild(g);
+    const r=mk('div','row'),b=mk('button','btn','A sorpresa');b.type='button';b.onclick=()=>xtPreset(-1);r.appendChild(b);d.appendChild(r);d.appendChild(mk('p','note','Uno stile pronto cambia albero, luci, festone e puntale: gli addobbi che hai appeso restano.'))}
+  d=sec('Albero');opt(d,'Forma','shape',['Classico','Slanciato','Largo','Moderno']);opt(d,'Altezza','h',['5 m','7 m','9 m'],[5,7,9]);opt(d,'Colore dei rami','col',['Verde','Verde scuro','Bianco','Ghiaccio','Oro'],null,XTCOL);opt(d,'Base','base',['Vaso rosso','Vaso oro','Vaso argento','Cesto']);chk(d,'Neve sui rami','snow');
+  d=sec('Luci');opt(d,'Colore','lights',['Spente','Calde','Fredde','Colorate','Rosse e oro']);opt(d,'Movimento','anim',['Fisse','A turno','Onda','Respiro','Scintillio']);
+  d=sec('Festone e puntale');opt(d,'Festone','gar',['No','Oro','Rosso','Argento']);opt(d,'Tipo di festone','garT',['Nastro','Perle','Doppio']);opt(d,'Puntale','top',['Niente','Stella','Punta','Fiocco']);opt(d,'Colore del puntale','topC',['Oro','Argento','Rosso'],null,XTTOP);
+  d=sec('Addobbi',true);d.appendChild(mk('p','note','Scegli forma e colore, poi tocca i rami. Il regalo si mette toccando il campo attorno all’albero.'));
+  {const pal=mk('div','pg');pal.id='xtPal';pal.style.gridTemplateColumns='repeat(5,1fr)';d.appendChild(pal);const O='stroke="#5B6680" stroke-width=".9"',
+      ic=(t,l,s)=>{const b=mk('button','pv');b.type='button';b.dataset.t=t;b.setAttribute('aria-label',l);b.title=l;b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true">'+s+'</svg>';b.onclick=()=>xtTool(xt.tool===t?null:t);pal.appendChild(b)},cane='d="M12 28V11.5a5 5 0 0 1 10 0V14" fill="none"',flake='d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22"';
+    ic('b',XTO.b,`<rect x="13" y="3" width="6" height="4.5" rx="1" fill="#D4A017"/><circle cx="16" cy="18.5" r="10" fill="var(--xc)" ${O}/><circle cx="12.5" cy="15" r="2.6" fill="#fff" opacity=".55"/>`);
+    ic('s',XTO.s,`<path d="M16 3l3.7 8.2 8.8.9-6.600 6 1.9 8.8L16 22.300 8.200 26.900l1.9-8.8-6.600-6 8.8-.9z" fill="var(--xc)" ${O}/>`);
+    ic('f',XTO.f,`<path d="M16 16L4 8v16zM16 16l12-8v16z" fill="var(--xc)" ${O}/><circle cx="16" cy="16" r="3.6" fill="var(--xc)" stroke="#5B6680" stroke-width="1.3"/>`);
+    ic('c',XTO.c,`<path d="M16 4c-5 0-8 4-8 10v6l-3 4h22l-3-4v-6c0-6-3-10-8-10z" fill="var(--xc)" ${O}/><circle cx="16" cy="27" r="2.6" fill="var(--xc)" ${O}/>`);
+    ic('k',XTO.k,`<path ${cane} stroke="#5B6680" stroke-width="6.6" stroke-linecap="round"/><path ${cane} stroke="#F7F7F4" stroke-width="5" stroke-linecap="round"/><path ${cane} stroke="var(--xc)" stroke-width="5" stroke-dasharray="3.5 4.5"/>`);
+    ic('h',XTO.h,`<path d="M16 27.5C6.5 20 4 15 4 11a6 6 0 0 1 12-1.500A6 6 0 0 1 28 11c0 4-2.5 9-12 16.500z" fill="var(--xc)" ${O}/>`);
+    ic('n',XTO.n,`<g fill="none" stroke-linecap="round"><path ${flake} stroke="#5B6680" stroke-width="5"/><path ${flake} stroke="var(--xc)" stroke-width="3.2"/></g>`);
+    ic('i',XTO.i,`<rect x="12" y="3" width="8" height="4" rx="1" fill="#D4A017"/><path d="M10.5 7h11L16 29z" fill="var(--xc)" ${O}/>`);
+    ic('g','Regalo sul campo',`<rect x="5" y="12" width="22" height="16" rx="1.5" fill="var(--xc)" ${O}/><rect x="4" y="9" width="24" height="5" rx="1.5" fill="var(--xc)" ${O}/><rect x="14" y="9" width="4" height="19" fill="#F4E9C8"/><path d="M16 9c-3-6-9-4-6 0zM16 9c3-6 9-4 6 0z" fill="#F4E9C8" ${O}/>`);
+    ic('x','Togli un addobbo','<circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 11l10 10M21 11L11 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>')}
+  opt(d,'Colore dell’addobbo','ci',XTBN,null,XTB);opt(d,'Grandezza','size',['Piccoli','Medi','Grandi']);opt(d,'Finitura','fin',['Lucida','Opaca','A specchio']);
+  {const n=mk('div');n.id='xtCount';n.style.cssText='font-weight:700;margin-top:8px';d.appendChild(n)}
+  d=sec('Effetti da film');opt(d,'Camera','cam',['Libera','Giro attorno','Dal basso','Avvicinamento']);opt(d,'Nevicata','fall',['Nessuna','Leggera','Fitta']);
+  {const k2=mk('div','xk');d.appendChild(k2);chk(k2,'Fuochi d’artificio','fw');chk(k2,'Scintille dorate','spk');chk(k2,'Riflettori','spot');chk(k2,'Alone luminoso','glow');chk(k2,'Notte fonda','dark');chk(k2,'Bande da film','bars');
+    const r=mk('div','row'),b=mk('button','btn','Scatta una foto');b.type='button';b.onclick=xtPhoto;r.appendChild(b);d.appendChild(r)}
+  $('xtGo').onclick=xtGo;$('xtLight').onclick=xtShow;$('xtDone').onclick=()=>xtTool(null);
+  $('xtClear').onclick=()=>{if(!confirm('Tolgo addobbi, regali, stile ed effetti e ricomincio dall’albero spoglio?'))return;xtStop();if(xt.tool)xtTool(null);xt.items=[];xt.gifts=[];Object.assign(xt,XTD);xtSave();xtBuild();xtFx();xtUI()};
+  xtUI();
+}
+
+/* ====================================================================================================
+   12. LA PERGAMENA: UN PENSIERO IN DONO (richiesta di Andrea del 29/11/2026)
+   Dopo aver allestito l'albero lo studente scrive un pensiero per una persona adulta della scuola (docente, educatrice o
+   educatore, dirigente, personale) e lo vede su una pergamena. Poi decide lui:
+   - TIENILA SEGRETA: la pergamena resta solo sullo schermo. Non viene inviata e NON viene salvata nel browser: i computer
+     della scuola sono condivisi, e un salvataggio la farebbe trovare a chi si siede dopo. Sparisce chiudendo la pagina.
+   - CONSEGNALA: prima compare l'avviso sulla privacy (niente nome, cognome, classe, dettagli che fanno riconoscere),
+     poi la pergamena parte verso un foglio Google che legge soltanto Andrea. Per questo lo studente puo' nominare la
+     persona: i nomi non compaiono da nessuna parte nel sito.
+   Anonimato: partono solo ruolo, nome del destinatario, testo e un codice a caso (crypto.randomUUID) che serve al foglio
+   per scartare i doppioni quando si riprova. Niente nome, classe, computer o ora.
+   Invio: POST a un'app web di Apps Script con il corpo in text/plain (richiesta "semplice", senza preflight CORS); la
+   risposta e' JSON e la consegna si dichiara riuscita SOLO se torna {ok:true}. Niente ripiego "no-cors": con una
+   distribuzione sbagliata (accesso non "Chiunque") risponderebbe la pagina di accesso di Google e una risposta opaca
+   farebbe dire "consegnata" a una pergamena mai arrivata.
+   Lo script del foglio sta in sorgenti/pergamene_apps_script.gs (non pubblicato), con le istruzioni in testa.
+   Senza indirizzo in XGURL la consegna e' spenta: si puo' scrivere e tenere segreta.
+   ==================================================================================================== */
+const XGURL='https://script.google.com/macros/s/AKfycbxs_hXyn27WBuyWb4xTYn2bmQUDAXMzepVtdZgsh08FUtoPLXE12jZnQ68-96GS8VYFbw/exec';   // indirizzo dell'app web di Apps Script (finisce con /exec)
+const XGR=['Docente','Educatrice o educatore','Dirigente','Personale della scuola'],XGS=['Grazie perché ','Mi ricorderò di quando ','Il mio augurio è '],XGMAX=300,XGSEND=5;
+const xgTxt=s=>String(s).replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
+const xgId=()=>{try{return crypto.randomUUID()}catch(e){return 'p-'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12)}};   // solo caso: nessuna data dentro il codice
+const XGM={bozza:'',conferma:'Prima di consegnarla proteggi la tua privacy: rileggi e controlla di non aver scritto il tuo nome, il cognome, la classe o dettagli che fanno capire chi sei o chi sono i tuoi compagni. La pergamena parte senza il tuo nome e la legge soltanto il prof. Andrea Cerioli.',
+  segreta:'La pergamena è segreta: resta solo su questo schermo. Non è stata inviata né salvata, e sparisce quando chiudi o ricarichi la pagina.',invio:'Consegna in corso…',consegnata:'Pergamena consegnata, senza il tuo nome. Grazie per il tuo pensiero.'};
+// la pergamena: dedica, ruolo, testo, contatore, sigillo
+function xgPaper(){const nm=xgTxt(xg.name),tx=xgTxt(xg.text),b=$('xgPBody'),s=xg.st,seal=$('xgSeal');$('xgPTo').textContent='Per '+(nm||'…');$('xgPRo').textContent=XGR[xg.role];b.textContent=tx||'Qui comparirà il tuo pensiero.';b.classList.toggle('xph',!tx);
+  $('xgCnt').textContent=xg.text.length+' di '+XGMAX;seal.className='xgSeal'+(s==='segreta'?' s':s==='consegnata'?' c':'');seal.textContent=s==='segreta'?'Segreta':s==='consegnata'?'Consegnata':''}
+function xgRender(){const s=xg.st,edit=s==='bozza',msg=$('xgMsg'),act=$('xgAct');$('xgEdit').style.display=edit?'':'none';$('xgGrid').classList.toggle('ro',!edit);xgPaper();
+  msg.textContent=xg.warn||(edit&&!XGURL?'Su questa copia la consegna non è ancora attiva: puoi scrivere la pergamena e tenerla segreta.':XGM[s]);msg.className=xg.warn?'w':'';
+  act.textContent='';const B=(t,f,pri,dis)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(pri?' primary':'');b.textContent=t;b.disabled=!!dis;b.onclick=f;act.appendChild(b)};
+  if(edit){B('Tienila segreta',()=>xgGo('segreta'));B('Consegnala',()=>xgGo('conferma'),1,!XGURL)}
+  else if(s==='conferma'){B('Torna a scrivere',()=>xgGo('bozza'));B('Consegna la pergamena',xgSend,1)}
+  else if(s==='segreta'){B('Strappala',xgTear);B('Torna a scrivere',()=>xgGo('bozza'));B('Consegnala',()=>xgGo('conferma'),1,!XGURL)}
+  else if(s==='invio')B('Consegna in corso…',()=>{},1,1);
+  else{B('Scrivine un’altra',xgNew);B('Chiudi',xgClose,1)}
+  $('xgOpenT').textContent=s==='segreta'||s==='consegnata'?'Apri la tua pergamena':xgTxt(xg.text)?'Continua la pergamena':'Scrivi una pergamena';
+  $('xgState').textContent=s==='segreta'?'Hai una pergamena segreta: resta qui finché tieni aperta la pagina.':s==='consegnata'?'Pergamena consegnata, senza il tuo nome.':''}
+// cambia stato; per lasciare la bozza servono un destinatario e almeno una frase
+function xgGo(s){xg.warn='';if(s!=='bozza'){if(xgTxt(xg.name).length<2){xg.warn='Scrivi il nome della persona a cui la dedichi.';xgRender();$('xgName').focus();return}if(xgTxt(xg.text).length<10){xg.warn='Il pensiero è troppo corto: scrivi almeno una frase.';xgRender();$('xgText').focus();return}}
+  xg.st=s;xgRender();xgMesh();if(s==='bozza')$('xgText').focus()}
+function xgNew(){Object.assign(xg,{st:'bozza',role:0,name:'',text:'',id:xgId(),warn:''});$('xgRole').value='0';$('xgName').value='';$('xgText').value='';xgRender();xgMesh();if($('xgModal').style.display==='flex')$('xgName').focus()}
+function xgTear(){if(confirm('Strappo la pergamena? Il testo andrà perso.'))xgNew()}
+function xgOpen(){if(!xg.id)xg.id=xgId();$('xgModal').style.display='flex';xgRender();(xg.st==='bozza'?$(xgTxt(xg.name)?'xgText':'xgName'):$('xgX')).focus()}
+function xgClose(){$('xgModal').style.display='none';$('xgOpen').focus()}
+// consegna: al massimo XGSEND per pagina e una ogni 15 s (lo script del foglio ha il suo tetto orario); riuscita solo se il foglio risponde {ok:true}
+async function xgSend(){if(xg.st!=='conferma'||!XGURL)return;
+  if(xg.sent>=XGSEND){xg.warn='Da questa pagina hai già consegnato '+XGSEND+' pergamene: per oggi può bastare.';xgRender();return}
+  if(Date.now()-xg.last<15000){xg.warn='Aspetta qualche secondo prima di consegnarne un’altra.';xgRender();return}
+  xg.warn='';xg.st='invio';xgRender();let ok=false,full=false;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+  try{const r=await fetch(XGURL,{method:'POST',body:JSON.stringify({v:1,id:xg.id,ruolo:XGR[xg.role],nome:xgTxt(xg.name),testo:xgTxt(xg.text)}),signal:ac.signal}),j=await r.json();ok=!!(j&&j.ok);full=!ok&&!!j&&j.err==='troppe'}catch(e){}
+  clearTimeout(tm);
+  if(ok){xg.st='consegnata';xg.sent++;xg.last=Date.now()}
+  else{xg.st='conferma';xg.warn=full?'In questo momento sono arrivate troppe pergamene tutte insieme: riprova tra un po’. La tua è ancora qui.':'Non sono riuscito a consegnarla: controlla la connessione e riprova. La pergamena è ancora qui.'}
+  xgRender();xgMesh()}
+// il rotolo sotto l'albero: compare quando la pergamena e' segreta (nastro e sigillo oro) o consegnata (blu). xtBuild lo rimette a ogni rifacimento dell'albero
+function xgMesh(){if(!ok3d||!xt.g)return;if(xg.m&&xg.m.parent)xg.m.parent.remove(xg.m);xg.m=null;if(xg.st!=='segreta'&&xg.st!=='consegnata'){redraw();return}
+  const h=xt.h,G=xtGeo(),m=new THREE.Group(),L=h*.15,R=h*.017,col=xg.st==='segreta'?0xD4A017:0x123E90,soft={metalness:0,roughness:.8,envMapIntensity:.4},
+    add=(geo,mat,x,y,z,sx,sy,sz,rz)=>{const me=new THREE.Mesh(geo,mat);me.position.set(x,y,z);me.scale.set(sx,sy,sz);if(rz)me.rotation.z=rz;me.castShadow=true;m.add(me)};
+  add(G.k,xtMat(0xF3E3B5,soft),0,0,0,R/.3,L/.32,R/.3,Math.PI/2);add(G.k,xtMat(col),0,0,0,R*1.12/.3,L*.13/.32,R*1.12/.3,Math.PI/2);   // rotolo coricato lungo x, nastro
+  for(const e of [-1,1])add(G.b,xtMat(0x6B4423,soft),e*L/2,0,0,R*.85,R*.85,R*.85);add(G.b,xtMat(col),0,R*.2,R*1.02,R*.62,R*.62,R*.26);   // pomelli, sigillo
+  const a=.87;m.position.set(Math.cos(a)*h*.21,R,Math.sin(a)*h*.21);m.rotation.y=Math.PI/2-a+.25;xt.g.add(m);xg.m=m;redraw()}   // dalla parte di "Vai all'albero", appena sotto la prima balza
+{const ro=$('xgRole');XGR.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r;ro.appendChild(o)});ro.onchange=()=>{xg.role=+ro.value;xgPaper()};
+  $('xgName').oninput=e=>{xg.name=e.target.value;xgPaper()};$('xgText').oninput=e=>{xg.text=e.target.value;xgPaper()};
+  XGS.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s.trim()+'…';b.onclick=()=>{const t=$('xgText'),v=t.value.replace(/\s+$/,'');t.value=(v?v+' ':'')+s;if(t.value.length>XGMAX)t.value=v;xg.text=t.value;xgPaper();t.focus();t.setSelectionRange(t.value.length,t.value.length)};$('xgStart').appendChild(b)});
+  $('xgOpen').onclick=xgOpen;$('xgX').onclick=xgClose;$('xgModal').addEventListener('pointerdown',e=>{if(e.target===$('xgModal'))xgClose()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('xgModal').style.display==='flex')xgClose()});xgRender()}
+
+window.__xm=xm;xm.dbg={view,cam,pr,prMake,prSet,prLay,setStyle,STY,ppl,pp,setMode,xt,xtR,xtSetK,xtPreset,xtShow,xtTick,xg};   // solo per le prove: da console si puo' spostare la slitta lungo il percorso (xm.d, in metri) e la vista (xm.dbg.view)
 
 apply();domo();select(null);
 }
