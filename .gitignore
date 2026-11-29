@@ -1,0 +1,5 @@
+# Su GitHub va soltanto il modellino (index.html).
+# Tutto il resto della cartella resta sul computer: altre app, prove, eventuali file di lavoro.
+*
+!index.html
+!.gitignore
