@@ -58,10 +58,15 @@ select{width:100%;min-height:40px;border-radius:10px;border:2px solid var(--line
 #padBtn,#xmBtn{position:absolute;right:12px;top:12px;display:flex;gap:8px;align-items:center;z-index:2}
 #xmBtn{right:214px}
 #padBtn svg,#xmBtn svg{width:20px;height:20px}
-/* barra della modalita' Natale: velocita', regia o vista libera, musica */
+/* barra della modalita' Natale: regia o vista libera, musica (la velocita' della slitta sta nella barra laterale, #xsCard) */
 #xmBar{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--paper);border:2px solid var(--blue2);border-radius:14px;padding:8px 12px;z-index:3;max-width:calc(100% - 24px);box-shadow:0 8px 22px rgba(0,0,0,.3)}
-#xmBar label{font-weight:600;font-size:14px;display:grid;grid-template-columns:auto auto;gap:0 8px;align-items:center}
-#xmBar label input{grid-column:1/3;width:230px;accent-color:var(--blue)}
+/* scheda della slitta nella barra laterale (richiesta di Andrea del 30/11/2026): solo a modalita' Natale accesa */
+#xsCard{display:none}
+body.xmas #xsCard{display:block}
+.xsV{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:14px}
+.xsV b{color:var(--blue2);font-size:16px}
+#xmV{width:100%;margin:6px 0 2px;accent-color:var(--blue)}
+.xsS{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
 #xmBar .seg button,#xmBar .btn{min-height:38px;font-size:14px}
 .pad{position:absolute;right:12px;bottom:34px;width:min(640px,calc(100% - 24px));background:#17191E;border-radius:26px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:4}
 .pad-scr{background:#EEF1F6;color:#14213D;color-scheme:light;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;height:min(440px,calc(100vh - 250px));min-height:300px}
@@ -242,7 +247,6 @@ body.xmas .fig.cine #tag{z-index:3}
     <div class="hint" id="hint">Trascina per ruotare · rotellina o pizzico per lo zoom · tasto destro, Maiusc o due dita per spostare · tocca un locale per scrivere la sua etichetta</div>
     <button class="btn" id="xmBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M12 6l-2-2M12 6l2-2M12 18l-2 2M12 18l2 2"/></svg>Natale</button>
     <div id="xmBar" style="display:none" role="group" aria-label="Comandi della modalità Natale">
-      <label>Velocità della slitta <b id="xmVn">12 km/h</b><input type="range" id="xmV" min="0" max="100" value="40" aria-label="Velocità della slitta"></label>
       <div class="seg" role="group" aria-label="Camera"><button id="xmReg" aria-pressed="true">Regia</button><button id="xmLib" aria-pressed="false">Vista libera</button></div>
       <button class="btn" id="xmFx" style="display:none">Smonta e rimonta</button>
       <button class="btn" id="xmMu" aria-pressed="true">Musica</button>
@@ -267,6 +271,12 @@ body.xmas .fig.cine #tag{z-index:3}
   </section>
 
   <div class="side">
+    <section class="card" id="xsCard" aria-label="Slitta di Babbo Natale">
+      <h2>Slitta di Babbo Natale</h2>
+      <label class="xsV" for="xmV">Velocità della slitta <b id="xmVn">11 km/h</b></label>
+      <input type="range" id="xmV" min="0" max="100" value="40">
+      <div class="xsS" aria-hidden="true"><span>ferma</span><span>veloce</span></div>
+    </section>
     <section class="card" id="xtCard" aria-label="Albero di Natale">
       <h2>Albero di Natale</h2>
       <p class="note">Al centro del campo da basket c’è un albero da allestire: scegli lo stile, appendi gli addobbi toccando i rami, poi accendilo come in un film. Resta salvato su questo computer.</p>
